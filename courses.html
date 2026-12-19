@@ -13,38 +13,35 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>My Website</title>
-        <link rel="stylesheet" href="/courses.css" />
+        <link rel="stylesheet" href="courses.css" />
       </head>
 
       <body>
-        <header class="navbar">
+                <header class="navbar" id="home">
           <h2 class="logo">ATI</h2>
 
-          <!-- Hamburger button -->
-          <button
-            class="menu-toggle"
-            id="menu-toggle"
-            aria-label="Open navigation"
-            aria-expanded="false"
-          >
+          <input type="checkbox" id="menu-toggle" class="menu-toggle-input" />
+          <label class="menu-toggle" for="menu-toggle" aria-label="Open navigation">
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </label>
 
-          <!-- Navigation buttons -->
           <nav class="nav-menu" id="nav-menu">
             <a href="#home">Home</a>
+            <a href="#courses-hero">Courses</a>
             <a href="#about">About</a>
             <a href="#events">Events</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="nav-contact-btn">CONTACT US</a>
           </nav>
-          <button class="aside-btn"><a href="#contact">CONTACT US</a></button>
         </header>
 
         <main>
           <section class="feature-section">
             <div class="feature-1">
-              <p class="feature-text-1">COURSES</p>
+              <p class="feature-text-1" id="courses-hero">COURSES</p>
               <h1 class="feature-head-1">Find Best Courses</h1>
               <p class="feature-text">
                 At Amanex Training Institute, we are committed to empowering
@@ -56,21 +53,21 @@
               <button class="aside-btn-1">COURSES</button>
             </div>
             <img
-              src="/Images/intro.png"
+              src="Images/intro.png"
               alt="introductory image"
               class="feature-image"
             />
           </section>
 
           <div class="bottom-images">
-            <img src="/Images/Bitmap (13).png" alt="client-logo" />
-            <img src="/Images/Bitmap (14).png" alt="client-logo" />
-            <img src="/Images/Bitmap (15).png" alt="client-logo" />
-            <img src="/Images/Bitmap (16).png" alt="client-logo" />
-            <img src="/Images/Bitmap (17).png" alt="client-logo" />
+            <img src="Images/Bitmap (13).png" alt="client-logo" />
+            <img src="Images/Bitmap (14).png" alt="client-logo" />
+            <img src="Images/Bitmap (15).png" alt="client-logo" />
+            <img src="Images/Bitmap (16).png" alt="client-logo" />
+            <img src="Images/Bitmap (17).png" alt="client-logo" />
           </div>
 
-          <div class="feature-section">
+          <div class="feature-section top-courses-section">
             <div class="feature-1">
               <p class="feature-text-1">EXPLORE NOW</p>
               <h2 class="feature-head-1">Top Courses</h2>
@@ -78,7 +75,7 @@
               <div class="image-text">
                 <img
                   class="feature-image1"
-                  src="/Images/Bitmap (18).png"
+                  src="Images/Bitmap (18).png"
                   alt="Featured course"
                 />
 
@@ -102,7 +99,7 @@
             <div class="side">
               <div class="side-images">
                 <img
-                  src="/Images/Bitmap (19).png"
+                  src="Images/Bitmap (19).png"
                   alt="UI/UX Design course"
                   class="cards"
                 />
@@ -126,7 +123,7 @@
 
               <div class="side-images">
                 <img
-                  src="/Images/Bitmap (20).png"
+                  src="Images/Bitmap (20).png"
                   alt="Web development course"
                   class="cards"
                 />
@@ -148,7 +145,7 @@
 
               <div class="side-images">
                 <img
-                  src="/Images/Bitmap (21).png"
+                  src="Images/Bitmap (21).png"
                   alt="Digital business course"
                   class="cards"
                 />
@@ -182,7 +179,7 @@
               <div class="browse-card">
                 <div class="browse-image">
                   <img
-                    src="/Images/Bitmap (22).png"
+                    src="Images/Bitmap (22).png"
                     alt="Cybersecurity training"
                   />
 
@@ -195,7 +192,7 @@
                   </h3>
 
                   <div class="browse-instructor">
-                    <img src="/Images/instructor-1.jpg" alt="Instructor" />
+                    <img src="Images/instructor-1.jpg" alt="Instructor" />
                     <span>Adriana Burros</span>
                   </div>
 
@@ -214,7 +211,7 @@
               <div class="browse-card">
                 <div class="browse-image">
                   <img
-                    src="/Images/Bitmap (23).png"
+                    src="Images/Bitmap (23).png"
                     alt="Data analytics training"
                   />
 
@@ -227,7 +224,7 @@
                   </h3>
 
                   <div class="browse-instructor">
-                    <img src="/Images/instructor-2.jpg" alt="Instructor" />
+                    <img src="Images/instructor-2.jpg" alt="Instructor" />
                     <span>Muhammed Isa</span>
                   </div>
 
@@ -246,7 +243,7 @@
               <div class="browse-card">
                 <div class="browse-image">
                   <img
-                    src="/Images/Bitmap (24).png"
+                    src="Images/Bitmap (24).png"
                     alt="Cloud computing training"
                   />
 
@@ -259,7 +256,7 @@
                   </h3>
 
                   <div class="browse-instructor">
-                    <img src="/Images/instructor-3.jpg" alt="Instructor" />
+                    <img src="Images/instructor-3.jpg" alt="Instructor" />
                     <span>Kelvin Andy Brown</span>
                   </div>
 
@@ -278,7 +275,7 @@
               <div class="browse-card">
                 <div class="browse-image">
                   <img
-                    src="/Images/Bitmap (25).png"
+                    src="Images/Bitmap (25).png"
                     alt="Artificial intelligence training"
                   />
 
@@ -291,7 +288,7 @@
                   </h3>
 
                   <div class="browse-instructor">
-                    <img src="/Images/instructor-4.jpg" alt="Instructor" />
+                    <img src="Images/instructor-4.jpg" alt="Instructor" />
                     <span>Stephanie Putrie</span>
                   </div>
 
@@ -317,14 +314,14 @@
           <section class="feature-section">
             <div class="upgrade-visual">
               <img
-                src="/Images/pic (7).png"
+                src="Images/pic (7).png"
                 alt="Upgrade Your Skills"
                 class="feature-image"
               />
             </div>
 
             <div class="upgrade-content">
-              <p class="feature-text-1">FEATURES</p>
+              <p class="feature-text-1" id="features">FEATURES</p>
 
               <h1 class="feature-head-1">
                 Upgrade<br />
@@ -356,7 +353,7 @@
             </div>
           </section>
           <section class="mission-section">
-            <p class="feature-text-1">FEATURES</p>
+            <p class="feature-text-1" id="special-features">FEATURES</p>
             <h1 class="feature-head-1">Special Features</h1>
             <div class="mission-box">
               <div class="mission-card">
@@ -369,8 +366,7 @@
                 </div>
                 <h3 class="browse-course-title">Success Stories</h3>
                 <p class="upgrade-description">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
-                  rem numquam sequi excepturi perferendis pariatur magni.
+                  Hear from learners who gained practical skills, landed new roles, and grew their confidence through ATI.
                 </p>
               </div>
               <div class="mission-card">
@@ -383,9 +379,7 @@
                 </div>
                 <h3 class="browse-course-title">Perfect Programs</h3>
                 <p class="upgrade-description">
-                  Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                  Facilis dolorem modi excepturi necessitatibus fugiat
-                  distinctio .
+                  Every program is designed with real industry needs in mind, so you learn skills employers value.
                 </p>
               </div>
               <div class="mission-card">
@@ -398,8 +392,7 @@
                 </div>
                 <h3 class="browse-course-title">Learn From Anywhere</h3>
                 <p class="upgrade-description">
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                  Rerum iusto cupiditate a odit nam ullam quas id nobis!
+                  Learn in a way that fits your life, with flexible options that make quality training accessible anywhere.
                 </p>
               </div>
             </div>
@@ -407,14 +400,14 @@
           <section class="feature-section">
             <div class="upgrade-visual">
               <img
-                src="/Images/pic (8).png"
+                src="Images/pic (8).png"
                 alt="Upgrade Your Skills"
                 class="feature-image"
               />
             </div>
 
             <div class="upgrade-content">
-              <p class="feature-text-1">ABOUT</p>
+              <p class="feature-text-1" id="about">ABOUT</p>
 
               <h1 class="feature-head-1">
                 Join Millions <br /> Of Learners
@@ -481,7 +474,7 @@
                     Find Course
                   </h3>
                   <p class="upgrade-description">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam consequatur, harum cumque saepe ipsam laborum! 
+                    Compare practical courses in design, development, business, and security, then choose the path that fits your career goals.
                   </p>
                   <div class="card-num">
                     <h2 class="feature-head-2">
@@ -494,7 +487,7 @@
                     Register
                   </h3>
                   <p class="upgrade-description">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam consequatur, harum cumque saepe ipsam laborum! 
+                    Create your account, choose a schedule that works for you, and complete a quick, simple enrollment process.
                   </p>
                   <div class="card-num">
                     <h2 class="feature-head-2">
@@ -508,7 +501,7 @@
                     Start Learning
                   </h3>
                   <p class="upgrade-description">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam consequatur, harum cumque saepe ipsam laborum! 
+                    Join live lessons, work on real projects, and get support from instructors as you build job-ready skills.
                   </p>
                   <div class="card-num">
                      <h2 class="feature-head-2">
@@ -528,7 +521,7 @@
                 </div>
                 <div class="get-start-2">
                   <p class="get-start-text">
-                    On the other hand, we denounce with righteous indignation and dislike men who are so beguiled and demoralized by the Charms
+                    Learn from experienced instructors who care about your progress. Get the guidance, support, and real-world knowledge you need to succeed.
                   </p>
                   <button class="aside-btn-1">GET STARTED</button>
                 </div>
@@ -536,24 +529,24 @@
       </section>  
               <section class="future-section">
                 <div class="upgrade-text">
-              <p class="feature-text-1">EVENTS</p>
+              <p class="feature-text-1" id="events">EVENTS</p>
                 <div class="future">
               <h1 class="feature-head-1">
                 Future Events
               </h1>
               <p class="upgrade-description">
-                Pleasure of the moment, so blinded by desire, that they cannot <br> forsee the pain  and trouble that are bound to ensue.
+                Join our upcoming workshops and sessions designed to help you learn, connect, and grow with the ATI community.
               </p>
               </div>
               </div>
               <div class="course-box">
             <div class="course-box-1">
             <div class="course">
-              <img src="/Images/Bitmap (26).png" alt="focus" class="future-img" height="240px" width="290px">
+              <img src="Images/Bitmap (26).png" alt="focus" class="future-img" height="240px" width="290px">
               <div class="daloc">
               <div class="date-time">
                 <div class="date">
-                  <p class="upgrade-description">39 Jul</p>
+                  <p class="upgrade-description">30 Jul</p>
                 </div>
                 <div class="time">
                   <p class="upgrade-description">
@@ -562,7 +555,7 @@
                 </div>
               </div>
                 <p class="browse-course-title">
-                 Self-take Quizes
+                 Self-take Quizzes
                 </p>
                 <div class="loc">
                   <p class="uprade-description">
@@ -572,7 +565,7 @@
               </div>
             </div>
               <div class="course">
-                 <img src="/Images/Bitmap (27).png" alt="focus" class="future-img" height="240px" width="290px">
+                 <img src="Images/Bitmap (27).png" alt="focus" class="future-img" height="240px" width="290px">
                 <div class="daloc">
                   <div class="date-time">
                      <div class="date">
@@ -597,7 +590,7 @@
                 </div>
                     <div class="course-box-1">
                     <div class="course">
-                       <img src="/Images/Bitmap (28).png" alt="focus" class="future-img" height="240px" width="290px">
+                       <img src="Images/Bitmap (28).png" alt="focus" class="future-img" height="240px" width="290px">
                         <div class="daloc">
                 <div class="date-time">
                     <div class="date">
@@ -621,7 +614,7 @@
               </div>
                     </div>
                   <div class="course">
-                     <img src="/Images/Bitmap (30).png" alt="focus" class="future-img" height="240px" width="290px">
+                     <img src="Images/Bitmap (30).png" alt="focus" class="future-img" height="240px" width="290px">
                       <div class="daloc">
                 <div class="date-time">
                    <div class="date">
@@ -652,16 +645,16 @@
               </button>
             </div>
             <div class="testimonials">
-              <img src="/Images/Bitmap (31).png" alt="Testimonials" width="470px" height="470px">
+              <img src="Images/Bitmap (31).png" alt="Testimonials" width="470px" height="470px">
               <div class="testimonial-text">
             <div class="upgrade-content">
-              <p class="feature-text-1">TESTIMONIALS</p>
+              <p class="feature-text-1" id="testimonials">TESTIMONIALS</p>
 
               <h1 class="feature-head-1">
-                Quas Molestais Excepturi Sint
+                What Our Students Say
               </h1>
               <p class="upgrade-description">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, maxime rerum, praesentium amet reiciendis nisi dicta debitis eveniet soluta aliquid voluptates adipisci officia impedit facere iste placeat magnam eos quod.
+                Studying at Amanex Training Institute was a turning point for me. The lessons were practical, the instructors were supportive, and I gained the confidence to pursue my dream career.
               </p>
               </div>
               <div class="bottom-text">
@@ -680,14 +673,13 @@
               </h1>
               <div class="speech-boxes">
                 <div class="speech-box">
-                  <img src="/Images/apostrophe.png" alt="" class="apostrophe" width="20px" height="20px">
+                  <img src="Images/apostrophe.png" alt="" class="apostrophe" width="20px" height="20px">
                   <p class="upgrade-description">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat quae quis exercitationem illum.
-                    architecto nesciunt quos minus!
+                    The courses are easy to follow and very practical. I was able to apply what I learned at work within just a few weeks.
                   </p>
                   <div class="person">
                     <div class="person-info">
-                       <img src="/Images/Oval (7).png" alt="Sijmen Immens" class="person-img">
+                       <img src="Images/Oval (7).png" alt="Sijmen Immens" class="person-img">
                        <div class="person-describe">
                       <p class="uprade-description">
                       Sijimen Immens
@@ -698,14 +690,14 @@
                   </div>
                 </div>
                 <div class="speech-box">
-                   <img src="/Images/apostrophe.png" alt="" class="apostrophe"  width="20px" height="20px">
+                   <img src="Images/apostrophe.png" alt="" class="apostrophe"  width="20px" height="20px">
                   <p class="upgrade-description">
-                    Fugiat quae quis exercitationem illum, architecto nesciunt quos minus ducimus obcaecati neque repellendus!lorem architecto nesciunt quos minus.
+                    ATI gave me the skills and confidence I needed to switch into tech. The instructors truly care about your success.
 
                   </p>
                   <div class="person">
                     <div class="person-info">
-                       <img src="/Images/Oval (8).png" alt="Sijmen Immens" class="person-img">
+                       <img src="Images/Oval (8).png" alt="Sijmen Immens" class="person-img">
                        <div class="person-describe">
                          <p class="uprade-description">
                       Chukwudi Udo
@@ -716,13 +708,13 @@
                   </div>
                 </div>
                 <div class="speech-box">
-                   <img src="/Images/apostrophe.png" alt="" class="apostrophe" width="20px" height="20px">
+                   <img src="Images/apostrophe.png" alt="" class="apostrophe" width="20px" height="20px">
                   <p class="upgrade-description">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat quae quis exercitationem illum, architecto nesciunt quos minus  tenteur .
+                    A great learning environment with supportive mentors. I recommend Amanex Training Institute to anyone who wants to grow.
                   </p>
                   <div class="person">
                     <div class="person-info">
-                      <img src="/Images/Oval (5).png" alt="Sijmen Immens" class="person-img">
+                      <img src="Images/Oval (5).png" alt="Sijmen Immens" class="person-img">
                       <div class="person-describe">
                         <p class="uprade-description">
                       Jerry Murtaugh
@@ -733,13 +725,13 @@
                   </div>
                 </div>
                 <div class="speech-box">
-                   <img src="/Images/apostrophe.png" alt="" class="apostrophe" width="19px" height="19px">
+                   <img src="Images/apostrophe.png" alt="" class="apostrophe" width="19px" height="19px">
                   <p class="upgrade-description">
-                     Fugiat quae quis exercitationem illum, architecto nesciunt quos minus ducimus obcaecati neque repellendus accusantium tenteur!
+                     The hands-on projects made all the difference. I graduated with real skills and a portfolio I am proud of.
                   </p>
                   <div class="person">
                     <div class="person-info">
-                       <img src="/Images/Oval (6).png" alt="Sijmen Immens" class="person-img">
+                       <img src="Images/Oval (6).png" alt="Sijmen Immens" class="person-img">
                        <div class="person-describe">
                         <p class="uprade-description">
                       Lubosek Hnilo
@@ -758,7 +750,7 @@
             </div>
             <div class="faq-section">
                 <div class="upgrade-content">
-              <p class="feature-text-1">FAQ</p>
+              <p class="feature-text-1" id="faq">FAQ</p>
               <h1 class="feature-head-1">
                 Frequently Asked <br>Questions
               </h1>
@@ -766,7 +758,7 @@
                 <div class="faq-box-1">
                   <div class="faq">
                     <p class="browse-course-title">
-                  Molestiae consequatur
+                  What courses does Amanex Training Institute offer?
                 </p>
                 <p class="browse-course-title">
                   +
@@ -774,7 +766,7 @@
                   </div>
                   <div class="faq">
                     <p class="browse-course-title">
-                  Nuller pariatur
+                  How do I register for a course?
                 </p>
                  <p class="browse-course-title">
                   +
@@ -782,7 +774,7 @@
                   </div>
                   <div class="faq">
                     <p class="browse-course-title">
-                  Quidem rerum facitis
+                  Do I need any prior experience to enroll?
                 </p>
                  <p class="browse-course-title">
                   +
@@ -792,7 +784,7 @@
                  <div class="faq-box-1">
                    <div class="faq">
                     <p class="browse-course-title">
-                  Eum fugiat quo voluptas
+                  Do you provide certificates after completion?
                 </p>
                  <p class="browse-course-title">
                   +
@@ -800,7 +792,7 @@
                    </div>
                   <div class="faq">
                     <p class="browse-course-title">
-                  Repudiandae sint molestiae
+                  Can I learn online and at my own pace?
                 </p>
                  <p class="browse-course-title">
                   +
@@ -808,7 +800,7 @@
                   </div>
                   <div class="faq">
                     <p class="browse-course-title">
-                  Itaque earum rerum hic tenetur
+                  How can I contact Amanex Training Institute?
                 </p>
                  <p class="browse-course-title">
                   +
@@ -818,11 +810,11 @@
               </div>
             </div>
             <div class="bottom-images">
-            <img src="/Images/Bitmap (13).png" alt="client-logo" />
-            <img src="/Images/Bitmap (14).png" alt="client-logo" />
-            <img src="/Images/Bitmap (15).png" alt="client-logo" />
-            <img src="/Images/Bitmap (16).png" alt="client-logo" />
-            <img src="/Images/Bitmap (17).png" alt="client-logo" />
+            <img src="Images/Bitmap (13).png" alt="client-logo" />
+            <img src="Images/Bitmap (14).png" alt="client-logo" />
+            <img src="Images/Bitmap (15).png" alt="client-logo" />
+            <img src="Images/Bitmap (16).png" alt="client-logo" />
+            <img src="Images/Bitmap (17).png" alt="client-logo" />
           </div>
           <div class="download-section">
             <div class="upgrade-content">
@@ -832,7 +824,7 @@
                 Download <br> Our App
               </h1>
               <p class="upgrade-description">
-                 Consectetur adipisicing elit. Molestiae, maxime rerum, praesentium <br> amet reiciendis nisi dicta debitis eveniet soluta aliquid voluptates <br> adipisci officia impedit facere iste placeat magnam eos quod.
+                 Learn on the go with the ATI app. Access your courses, track your progress, <br> and stay connected with your instructors anytime, anywhere.
               </p>
               <div class="buttons">
                  <div class="browse-action">
@@ -849,21 +841,20 @@
           </div>
            <div class="upgrade-visual">
               <img
-                src="/Images/pic (9).png"
+                src="Images/pic (9).png"
                 alt="Upgrade Your Skills"
                 class="feature-image"
               />
           </div>
         </div>
-        <div class="become-section">
+        <div class="become-section" id="contact">
           <div class="all">
             <div class="teach">
                 <h1 class="feature-head-3">
                     Become a Teacher
                   </h1>
                   <p class="get-start-text">
-                    Accusantium doloremque, totam rem 
-                    aperiam, eaque ipsa quae ab illo inventore.
+                    Share your knowledge and inspire the next generation of learners. Join our team of passionate instructors at ATI.
                   </p>
                   <button class="aside-btn-2">EXPLORE</button>
           </div>
@@ -874,7 +865,7 @@
                     Get Course
                   </h1>
                   <p class="get-start-text">
-                    Dolors eos qui ratione voluptatem sequi nesciunt.Neque porro quisquam est, qui dolorem.
+                    Find the perfect course to build your skills and reach your goals. Start your learning journey with ATI today.
                   </p>
                    <button class="aside-btn-1">GET STARTED</button>
                 </div>
@@ -883,11 +874,10 @@
          
         </div>
     </section>
-      
-       
-
-        <script src="script.js"></script>
       </body>
     </html>
   </body>
 </html>
+
+<!-- Background image URL: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80
+Download it and save as Images/it-background.jpg. courses.css uses the local file first and the online URL as a fallback. -->
