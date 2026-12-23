@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Faq-Section</title>
+  </head>
+  <body class="page-faq">
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+      <a href="index.html" class="logo">ATI</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="faq.html" class="active">FAQ</a>
+      </nav>
+
+      <a href="contact.html" class="contact-btn"> Contact Us </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        ☰
+      </button>
+    </header>
+
+    <div class="faq-section">
+      <div class="upgrade-content">
+        <p class="feature-text-1" id="faq">FAQ</p>
+        <h1 class="feature-head-1">Frequently Asked <br />Questions</h1>
+        <div class="faq-box">
+          <div class="faq-box-1">
+            <div class="faq">
+              <p class="browse-course-title">
+                What courses does Amanex Training Institute offer?
+              </p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                Amanex Training Institute offers practical courses in areas such
+                as cybersecurity, data analytics, Python programming, cloud
+                computing, artificial intelligence, UI/UX design, web
+                development, digital marketing, database management, and project
+                management.
+              </p>
+            </div>
+            <div class="faq">
+              <p class="browse-course-title">How do I register for a course?</p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                Choose a course from the course list, open its details, and
+                select Enroll Course. Full student registration will be
+                available when the account system is launched.
+              </p>
+            </div>
+            <div class="faq">
+              <p class="browse-course-title">
+                Do I need any prior experience to enroll?
+              </p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                No prior experience is required for most courses. Each course is
+                designed to start from the fundamentals and build toward
+                practical, hands on skills.
+              </p>
+            </div>
+          </div>
+          <div class="faq-box-1">
+            <div class="faq">
+              <p class="browse-course-title">
+                Do you provide certificates after completion?
+              </p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                Certificate details will be shared as the institute's programs
+                and assessment system are finalised.
+              </p>
+            </div>
+            <div class="faq">
+              <p class="browse-course-title">
+                Can I learn online and at my own pace?
+              </p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                Yes. Our learning activities and events are designed to support
+                flexible, online participation so learners can study at a pace
+                that fits their schedule.
+              </p>
+            </div>
+            <div class="faq">
+              <p class="browse-course-title">
+                How can I contact Amanex Training Institute?
+              </p>
+              <p class="faq-toggle">+</p>
+              <p class="faq-answer">
+                You can reach us through the Contact Us section of this website
+                or through our official social media pages listed in the footer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      FAQ JAVASCRIPT (write this yourself, inside this page)
+      ====================================================
+      Goal: make each .faq item clickable so it shows or hides its .faq-answer,
+      and keeps the layout responsive on phones and desktops.
+
+      Step 1: Select all FAQ items
+        const faqItems = document.querySelectorAll(".faq");
+
+      Step 2: Listen for a click on each item
+        faqItems.forEach(function (item) {
+          item.addEventListener("click", function () {
+            ...
+          });
+        });
+
+      Step 3: On click, toggle the "open" class on the clicked item
+        item.classList.toggle("open");
+        (The internal CSS above shows .faq-answer when .faq has the "open" class.)
+
+      Step 4: Optional, close the other open items so only one answer shows at a time
+        faqItems.forEach(function (other) {
+          if (other !== item) other.classList.remove("open");
+        });
+
+      Step 5: Change the "+" symbol to "-" when open
+        const toggle = item.querySelector(".faq-toggle");
+        toggle.textContent = item.classList.contains("open") ? "-" : "+";
+
+      Step 6: Responsiveness is already handled by the internal CSS @media rule
+        and .faq { flex-wrap: wrap; } so the answer drops onto its own line.
+
+      Put your finished code inside the <script> tag just below, then remove
+      the // from the start of each line to activate it.
+    -->
+    <script>
+      const faqItems = document.querySelectorAll(".faq");
+      faqItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          faqItems.forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("open");
+              other.querySelector(".faq-toggle").textContent = "+";
+            }
+          });
+          const isOpen = item.classList.toggle("open");
+          item.querySelector(".faq-toggle").textContent = isOpen ? "-" : "+";
+        });
+      });
+    </script>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+      menuBtn.addEventListener("click", function () {
+        navLinks.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
