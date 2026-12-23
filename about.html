@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Amanex Training Institute</title>
+    <link rel="stylesheet" href="courses.css" />
+    <style>
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image:
+          linear-gradient(rgba(14, 21, 47, 0.56), rgba(5, 10, 28, 0.68)),
+          url("Images/about-background.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: none;
+      }
+
+      body {
+        background-color: #050814;
+        color: #fff;
+      }
+
+      .glass-panel {
+        position: relative;
+        isolation: isolate;
+        border-radius: 1.2rem;
+        /*background: rgba(255, 255, 255, 0.16);*/
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+      }
+
+      .about-intro {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 6.5rem 1.25rem 1rem;
+      }
+
+      .intro-panel {
+        text-align: center;
+        padding: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .intro-panel .feature-head-1 {
+        margin: 0.6rem 0 0.9rem;
+      }
+
+      .intro-panel .feature-text {
+        margin: 0 auto 1.5rem;
+        max-width: 640px;
+      }
+
+      .intro-panel .browse-action {
+        justify-content: center;
+      }
+
+      .about-photo-credit {
+        margin: 0.85rem 0 0;
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.72);
+        text-align: center;
+      }
+
+      .about-photo-credit a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .about-content {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+
+      .about-section-head {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .about-section-head .feature-head-1 {
+        margin-top: 0.45rem;
+      }
+
+      .story-panel {
+        padding: clamp(1.5rem, 3.5vw, 2.75rem);
+      }
+
+      .story-subhead {
+        font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.25rem;
+      }
+
+      .story-panel p {
+        font-size: 0.97rem;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.92);
+        margin-bottom: 1rem;
+      }
+
+      .story-panel p:last-child {
+        margin-bottom: 0;
+      }
+
+      .story-tagline {
+        margin-top: 1.6rem !important;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        font-weight: 700;
+        color: var(--accent-orange) !important;
+      }
+
+      .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2.25rem;
+      }
+
+      .mv-panel {
+        padding: clamp(1.35rem, 3vw, 2rem);
+      }
+
+      .mv-panel .feature-text-1 {
+        margin-bottom: 0.65rem;
+      }
+
+      .mv-panel h2 {
+        font-size: 1.35rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .mv-panel p {
+        font-size: 0.94rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .values-block {
+        margin-top: 3.5rem;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+      }
+
+      .value-item {
+        padding: 1.15rem 1.25rem;
+        text-align: left;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .value-item h3 {
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      .team-block {
+        margin-top: 4rem;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
+        align-items: start;
+        margin-top: 2rem;
+      }
+
+      .team-member {
+        padding: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(8, 12, 26, 0.62);
+      }
+
+      .team-member:nth-child(even) {
+        margin-top: 1.75rem;
+      }
+
+      .team-photo {
+        display: block;
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        object-position: center 25%;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        margin-bottom: 0.85rem;
+      }
+
+      .team-member h3 {
+        font-size: 1.08rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .team-role {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-orange);
+        margin-bottom: 0.55rem;
+      }
+
+      .team-bio {
+        font-size: 0.83rem;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.65rem;
+      }
+
+      .team-quote {
+        padding: 0.6rem 0.8rem;
+        border-left: 2px solid var(--accent-orange);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 0 0.55rem 0.55rem 0;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .stats-block {
+        margin-top: 4rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+      }
+
+      .stat-item {
+        padding: 1.35rem 1rem;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(8, 12, 26, 0.62);
+      }
+
+      .stat-num {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-orange);
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 0.35rem;
+      }
+
+      .about-back {
+        display: flex;
+        justify-content: center;
+        margin: 2.5rem 0 0;
+      }
+
+      .demo-login-status {
+        margin: 0.9rem auto 0;
+        max-width: 460px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      @media (max-width: 900px) {
+        .mission-vision,
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .team-member:nth-child(even) {
+          margin-top: 0;
+        }
+
+        .values-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .values-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="navbar" id="home">
+      <div class="brand">
+        <h2 class="logo">ATI</h2>
+        <p class="brand-name">Amanex Training Institute</p>
+      </div>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle-input" />
+      <label class="menu-toggle" for="menu-toggle" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+        <a href="courses.html">Home</a>
+        <a href="courses.html#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="courses.html#events">Events</a>
+        <a href="courses.html#testimonials">Testimonials</a>
+        <a href="courses.html#faq">FAQ</a>
+        <a href="#contact" class="nav-contact-btn">CONTACT US</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="about-intro" id="about" aria-labelledby="about-heading">
+        <div class="glass-panel intro-panel">
+          <p class="feature-text-1">ABOUT AMANEX TRAINING INSTITUTE</p>
+          <h1 class="feature-head-1" id="about-heading">
+            Amanex — Turning Skills into Opportunities.
+          </h1>
+          <p class="feature-text">
+            Amanex was born out of a simple but powerful realization: talent is
+            everywhere, but opportunity is not. We are building a platform
+            dedicated to practical learning, skill development, career
+            readiness, and opportunity creation.
+          </p>
+          <div class="browse-action">
+            <a class="aside-btn-1" href="courses.html#courses"
+              >Explore Courses</a
+            >
+            <a class="aside-btn" href="#our-story">Read Our Story</a>
+          </div>
+          <p
+            class="demo-login-status"
+            id="demo-login-status"
+            aria-live="polite"
+          ></p>
+        </div>
+        <p class="about-photo-credit">
+          Background photo: Darya Grey_Owl via
+          <a
+            href="https://www.pexels.com/photo/tower-with-terraces-in-mountains-18718378/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pexels</a
+          >
+        </p>
+      </section>
+
+      <div class="about-content">
+        <section
+          class="story-block"
+          id="our-story"
+          aria-labelledby="story-heading"
+        >
+          <div class="about-section-head">
+            <p class="feature-text-1">OUR STORY</p>
+            <h1 class="feature-head-1" id="story-heading">
+              From a Vision to an Opportunity for All
+            </h1>
+          </div>
+
+          <article class="glass-panel story-panel">
+            <p>
+              Amanex was born out of a simple but powerful realization: talent
+              is everywhere, but opportunity is not.
+            </p>
+            <p>
+              The journey began with Henry Amartey Narh, a young man whose
+              environment exposed him to the challenges many young people face
+              when they lack direction, opportunity, and access to meaningful
+              development. While some young people around him were drawn into
+              lifestyles that could limit their future, Henry chose a different
+              path—one built on learning, personal growth, education, and the
+              pursuit of practical skills.
+            </p>
+            <p>
+              As he continued his journey, he developed a deeper understanding
+              of the value of skills—not only in shaping one's future, but also
+              in creating opportunities for others.
+            </p>
+            <p>
+              He began to envision a platform that could help bridge the gap
+              between education and employment. A platform where people who had
+              completed school, those still in school, and those seeking to
+              improve themselves could acquire practical skills, discover their
+              potential, and become better prepared for the world of work.
+            </p>
+            <p>
+              The vision was not simply to teach people. It was to empower them
+              to become productive, confident, and capable of creating
+              opportunities for themselves.
+            </p>
+            <p>
+              During his journey at university, Henry encountered Righteous
+              Kwaa, Gabriel Yamoah Essel, Margaret Agyabinti, Abdella Gamanzi,
+              and Angela Akwetey. Through their shared conversations, ideas, and
+              growing commitment to making a difference, the vision began to
+              take a greater shape.
+            </p>
+            <p>
+              What started as an individual vision gradually developed into a
+              collective mission.
+            </p>
+            <p>
+              Together, they embraced the idea of building Amanex—a platform
+              dedicated to practical learning, skill development, career
+              readiness, and opportunity creation.
+            </p>
+            <p>
+              Today, Amanex stands for more than learning. It represents the
+              belief that people should not be limited by where they come from,
+              what they lack, or the opportunities they have yet to encounter.
+            </p>
+            <p>
+              We are building a future where skills open doors, knowledge
+              creates possibilities, and every individual has the opportunity to
+              move forward.
+            </p>
+            <p>
+              This is only the beginning. As Amanex grows, we look forward to
+              equipping our learners with the practical tools they need to learn
+              by doing, not just by reading or watching. We intend to provide
+              free access to laptops, external screens, keyboards, mice,
+              headsets, reliable internet and data support, practical software
+              and learning platforms, and hands-on project kits for coding,
+              design, data, cybersecurity, and digital work.
+            </p>
+            <p>
+              Alongside the equipment, we plan to offer guided workshops,
+              mentorship, peer learning circles, real-world projects, and career
+              support so that every learner can turn practice into confidence
+              and confidence into opportunity. We are building a community where
+              curious minds are encouraged to think boldly, build useful things,
+              and lift others as they rise.
+            </p>
+            <p>
+              Our vision also reaches beyond a single screen or classroom. In
+              the years ahead, we intend to establish Amanex learning centres in
+              hinterland communities across Ghana, and then extend this work to
+              other countries and around the world. These centres will bring
+              practical equipment, connectivity, mentorship, and a supportive
+              learning space closer to young people who have talent and
+              determination but limited access, especially those from less
+              privileged backgrounds who are ready to change their story and
+              help change the world.
+            </p>
+            <p>
+              Every step we take is part of a larger plan: to make practical
+              learning reachable, to help people discover what they are capable
+              of, and to open pathways into meaningful work and enterprise. What
+              exists today is the foundation; the greater work is still ahead.
+            </p>
+            <p class="story-tagline">
+              This is the right place to discover your potential, develop it,
+              join a growing community of big thinkers and world changers, and
+              build the skills to earn substantially for yourself.
+            </p>
+          </article>
+
+          <div class="mission-vision">
+            <article class="glass-panel mv-panel">
+              <p class="feature-text-1">MISSION</p>
+              <h2>Practical Skills, Real Opportunities</h2>
+              <p>
+                A platform where people who had completed school, those still in
+                school, and those seeking to improve themselves could acquire
+                practical skills, discover their potential, and become better
+                prepared for the world of work.
+              </p>
+            </article>
+            <article class="glass-panel mv-panel">
+              <p class="feature-text-1">VISION</p>
+              <h2>Skills Open Doors</h2>
+              <p>
+                We are building a future where skills open doors, knowledge
+                creates possibilities, and every individual has the opportunity
+                to move forward.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="values-block" aria-labelledby="values-heading">
+          <div class="about-section-head">
+            <p class="feature-text-1">CORE VALUES</p>
+            <h1 class="feature-head-1" id="values-heading">
+              What Amanex Stands For
+            </h1>
+          </div>
+          <div class="values-grid">
+            <div class="glass-panel value-item"><h3>Excellence</h3></div>
+            <div class="glass-panel value-item"><h3>Innovation</h3></div>
+            <div class="glass-panel value-item"><h3>Empowerment</h3></div>
+            <div class="glass-panel value-item">
+              <h3>Practical Learning</h3>
+            </div>
+            <div class="glass-panel value-item"><h3>Integrity</h3></div>
+            <div class="glass-panel value-item"><h3>Opportunity</h3></div>
+          </div>
+        </section>
+
+        <section class="team-block" id="team" aria-labelledby="team-heading">
+          <div class="about-section-head">
+            <p class="feature-text-1">MEET THE TEAM</p>
+            <h1 class="feature-head-1" id="team-heading">
+              The People Behind Amanex
+            </h1>
+          </div>
+
+          <div class="team-grid">
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-henry.jpg"
+                alt="Henry Amartey Narh"
+              />
+              <h3>Henry Amartey Narh</h3>
+              <p class="team-role">Co-Founder</p>
+              <p class="team-bio">
+                Henry Amartey Narh is the driving force behind the vision of
+                Amanex. His commitment to practical learning, personal
+                development, and empowering young people inspired the foundation
+                of the initiative. He believes that skills can transform lives
+                and that access to meaningful learning should create real
+                opportunities for individuals.
+              </p>
+              <blockquote class="team-quote">
+                “Your background should not determine your future. With the
+                right skills, knowledge, and opportunity, you can become more
+                than your circumstances.”
+              </blockquote>
+            </article>
+
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-righteous-kwaa.jpg"
+                alt="Righteous Kwaa"
+              />
+              <h3>Righteous Kwaa</h3>
+              <p class="team-role">General Manager</p>
+              <p class="team-bio">
+                Righteous Kwaa is part of the team committed to advancing
+                Amanex’s mission through learning and development. His role
+                focuses on supporting the vision of practical education and
+                helping create an environment where learners can develop
+                relevant skills for their future.
+              </p>
+              <blockquote class="team-quote">
+                “Learning becomes powerful when it moves beyond knowledge and
+                equips people to make a difference in the real world.”
+              </blockquote>
+            </article>
+
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-gabriel.jpg"
+                alt="Gabriel Yamoah Essel"
+              />
+              <h3>Gabriel Yamoah Essel</h3>
+              <p class="team-role">Programs Manager</p>
+              <p class="team-bio">
+                Gabriel Yamoah Essel contributes to Amanex’s goal of preparing
+                learners for the world of work through practical skill-building,
+                career-focused guidance, and hands-on learning support. His role
+                helps connect what learners study with the confidence and
+                capabilities they need to move forward.
+              </p>
+              <blockquote class="team-quote">
+                “Practical skills build confidence, and confidence opens the
+                door to real opportunity.”
+              </blockquote>
+            </article>
+
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-angela.jpg"
+                alt="Margaret Agyabinti"
+              />
+              <h3>Margaret Agyabinti</h3>
+              <p class="team-role">Community &amp; Partnerships Manager</p>
+              <p class="team-bio">
+                Margaret Agyabinti contributes to Amanex’s mission of connecting
+                people with meaningful learning opportunities. Her role focuses
+                on community engagement, supporting the initiative’s outreach,
+                and helping strengthen the relationship between learners and the
+                Amanex vision.
+              </p>
+              <blockquote class="team-quote">
+                “Every person deserves an opportunity to discover their
+                potential. Sometimes, all it takes is the right support and a
+                chance to begin.”
+              </blockquote>
+            </article>
+
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-abdella.jpg"
+                alt="Abdella Gamanzi"
+              />
+              <h3>Abdella Gamanzi</h3>
+              <p class="team-role">Digital Learning Coordinator</p>
+              <p class="team-bio">
+                Abdella Gamanzi supports Amanex’s practical learning mission by
+                helping shape the digital tools, learning resources, and
+                technology-enabled experiences that make training accessible.
+                His focus is on keeping learning relevant, organized, and
+                aligned with the skills learners need for real opportunities.
+              </p>
+              <blockquote class="team-quote">
+                “Technology should make learning clearer, more practical, and
+                more reachable for every learner.”
+              </blockquote>
+            </article>
+
+            <article class="glass-panel team-member">
+              <img
+                class="team-photo"
+                src="Images/team-angela-suit.jpg"
+                alt="Angela Akwetey"
+              />
+              <h3>Angela Akwetey</h3>
+              <p class="team-role">Learner Support Officer</p>
+              <p class="team-bio">
+                Angela Akwetey is part of the team working to make the Amanex
+                vision practical and accessible. Her role focuses on supporting
+                learner experiences, coordinating activities, and contributing
+                to an environment where people feel encouraged to learn, grow,
+                and progress.
+              </p>
+              <blockquote class="team-quote">
+                “Empowerment is not just about giving people knowledge. It is
+                about helping them gain the confidence to use it.”
+              </blockquote>
+            </article>
+          </div>
+        </section>
+
+        <section class="stats-block" aria-labelledby="stats-heading">
+          <div class="about-section-head">
+            <p class="feature-text-1">STATISTICS</p>
+            <h1 class="feature-head-1" id="stats-heading">Amanex in Numbers</h1>
+          </div>
+          <div class="stats-grid">
+            <div class="glass-panel stat-item">
+              <p class="stat-num">250</p>
+              <p class="stat-label">Learners reached through early outreach</p>
+            </div>
+            <div class="glass-panel stat-item">
+              <p class="stat-num">215</p>
+              <p class="stat-label">Practical learning resources prepared</p>
+            </div>
+            <div class="glass-panel stat-item">
+              <p class="stat-num">280</p>
+              <p class="stat-label">
+                Community &amp; campus conversations held
+              </p>
+            </div>
+            <div class="glass-panel stat-item">
+              <p class="stat-num">205</p>
+              <p class="stat-label">
+                Mentors, partners &amp; supporters engaged
+              </p>
+            </div>
+          </div>
+          <div class="about-back">
+            <a class="aside-btn" href="courses.html">Back to Welcome</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-section">
+      <div class="footer-up">
+        <h2 class="flogo">ATI</h2>
+        <div class="footer-nav">
+          <p class="feature-text-1">MENU</p>
+          <nav class="fnav-menu" id="fnav-menu-1" aria-label="Footer menu">
+            <a href="#about">About</a>
+            <a href="courses.html#events">Events</a>
+            <a href="courses.html#testimonials">Testimonials</a>
+            <a href="courses.html#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-categories">
+          <p class="feature-text-1">CATEGORIES</p>
+          <nav
+            class="fnav-menu"
+            id="fnav-menu-2"
+            aria-label="Course categories"
+          >
+            <a href="courses.html#courses">Development</a>
+            <a href="courses.html#courses">Design</a>
+            <a href="courses.html#courses">Business</a>
+            <a href="courses.html#courses">Data</a>
+          </nav>
+        </div>
+        <div class="footer-links">
+          <p class="feature-text-1">FOLLOW US</p>
+          <div class="socials">
+            <a
+              class="social-link social-facebook"
+              href="https://www.facebook.com/profile.php?id=61590487898893[]"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <img
+                class="social-img social-img-facebook"
+                src="Images/social.png"
+                alt=""
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              class="social-link social-twitter"
+              href="https://twitter.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter / X"
+            >
+              <img
+                class="social-img social-img-twitter"
+                src="Images/social.png"
+                alt=""
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              class="social-link social-instagram"
+              href="https://www.instagram.com/narhhenryamartey/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <img
+                class="social-img social-img-instagram"
+                src="Images/social.png"
+                alt=""
+                aria-hidden="false"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="foooter-down">
+        <div class="bar"></div>
+        <div class="copy-right">
+          <p class="feature-text-1">Copyright@2026 ATI,All rights Reserved.</p>
+          <div class="privacy">
+            <p class="feature-text-1">Terms of Use</p>
+            <p class="feature-text-1">Privacy Policy</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-menu");
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener("change", () => {
+          navMenu.classList.toggle("active", menuToggle.checked);
+          menuToggle.setAttribute(
+            "aria-expanded",
+            menuToggle.checked ? "true" : "false",
+          );
+        });
+      }
+
+      const demoLoginBtn = document.getElementById("demo-login-btn");
+      const demoLoginStatus = document.getElementById("demo-login-status");
+      if (demoLoginBtn && demoLoginStatus) {
+        demoLoginBtn.addEventListener("click", () => {
+          demoLoginStatus.textContent =
+            "Phase One demo: student login is not connected yet. No account system or database is available.";
+        });
+      }
+    </script>
+  </body>
+</html>
