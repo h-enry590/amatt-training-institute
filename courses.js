@@ -4,7 +4,7 @@ const COURSES = [
     title: "Cybersecurity Fundamentals",
     category: "Security",
     instructor: "Adriana Burros",
-    price: "$358",
+    price: "GH₵ 300",
     image: "Images/cybersecurity-fundamentals.jpg",
     fallback: "Images/Bitmap (22).png",
     description:
@@ -21,7 +21,7 @@ const COURSES = [
     title: "Data Analytics with Python",
     category: "Data",
     instructor: "Muhammed Isa",
-    price: "$410",
+    price: "GH₵ 380",
     image: "Images/data-analytics.jpg",
     fallback: "Images/Bitmap (23).png",
     description:
@@ -38,7 +38,7 @@ const COURSES = [
     title: "Python Programming Essentials",
     category: "Programming",
     instructor: "Kwame Mensah",
-    price: "$320",
+    price: "GH₵ 350",
     image: "Images/python-programming.jpg",
     fallback: "Images/Bitmap (25).png",
     description:
@@ -55,7 +55,7 @@ const COURSES = [
     title: "Cloud Computing Essentials",
     category: "Cloud",
     instructor: "Kelvin Andy Brown",
-    price: "$522",
+    price: "GH₵ 420",
     image: "Images/cloud-computing.jpg",
     fallback: "Images/Bitmap (24).png",
     description:
@@ -72,11 +72,11 @@ const COURSES = [
     title: "Artificial Intelligence & Machine Learning",
     category: "AI & ML",
     instructor: "Stephanie Putrie",
-    price: "$545",
+    price: "GH₵ 480",
     image: "Images/artificial-intelligence.jpg",
     fallback: "Images/Bitmap (25).png",
     description:
-      "Explore how intelligent systems learn from data and solve real-world problems responsibly.",
+      "Explore how intelligent systems learn from data and solve real world problems responsibly.",
     outcomes: [
       " describe core AI and machine learning ideas",
       " understand training and testing data",
@@ -89,7 +89,7 @@ const COURSES = [
     title: "UI/UX Design Essentials",
     category: "Design",
     instructor: "Muni Kellen",
-    price: "$349",
+    price: "GH₵ 320",
     image: "Images/ui-ux-design.jpg",
     fallback: "Images/Bitmap (19).png",
     description:
@@ -106,7 +106,7 @@ const COURSES = [
     title: "Modern Web Development",
     category: "Development",
     instructor: "Noah M. Kwarteng",
-    price: "$520",
+    price: "GH₵ 420",
     image: "Images/web-development.jpg",
     fallback: "Images/Bitmap (20).png",
     description:
@@ -123,7 +123,7 @@ const COURSES = [
     title: "Digital Marketing Fundamentals",
     category: "Marketing",
     instructor: "Akosua Frimpong",
-    price: "$299",
+    price: "GH₵ 250",
     image: "Images/digital-marketing.jpg",
     fallback: "Images/Bitmap (21).png",
     description:
@@ -140,7 +140,7 @@ const COURSES = [
     title: "Database Management",
     category: "Data",
     instructor: "Yaw Boateng",
-    price: "$380",
+    price: "GH₵ 350",
     image: "Images/database-management.jpg",
     fallback: "Images/Bitmap (23).png",
     description:
@@ -157,7 +157,7 @@ const COURSES = [
     title: "Project Management Essentials",
     category: "Business",
     instructor: "Samuel Nyarko",
-    price: "$390",
+    price: "GH₵ 350",
     image: "Images/project-management.jpg",
     fallback: "Images/Bitmap (21).png",
     description:
@@ -201,7 +201,7 @@ function renderCatalog() {
           <h3 class="mini-title">${course.title}</h3>
           <p class="mini-instructor">${course.instructor}</p>
           <div class="mini-footer">
-            <span class="mini-demo">Demo price</span>
+            <span class="mini-demo">Price</span>
             <span class="mini-price">${course.price}</span>
           </div>
         </div>
@@ -224,6 +224,48 @@ function showWelcomeView() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function navigateToSection(hash) {
+  if (!hash || hash === "#catalog-view") return;
+  const target = document.querySelector(hash);
+  if (!target) return;
+  document.body.classList.remove("view-browsing");
+  if (catalogView) catalogView.hidden = true;
+  if (menuToggle) {
+    menuToggle.checked = false;
+    navMenu?.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+document.querySelectorAll('.nav-links a[href^="#"], a.aside-btn[href^="#"], a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const hash = link.getAttribute("href");
+    if (!hash || !hash.startsWith("#")) return;
+    if (hash === "#catalog-view") {
+      event.preventDefault();
+      history.replaceState(null, "", hash);
+      showCatalogView();
+      return;
+    }
+    if (hash === "#home") {
+      if (document.body.classList.contains("view-browsing")) {
+        event.preventDefault();
+        history.replaceState(null, "", "#home");
+        showWelcomeView();
+      }
+      return;
+    }
+    if (document.body.classList.contains("view-browsing")) {
+      event.preventDefault();
+      history.replaceState(null, "", hash);
+      navigateToSection(hash);
+    }
+  });
+});
+
 if (discoverAllBtn) discoverAllBtn.addEventListener("click", showCatalogView);
 if (backToWelcomeBtn) backToWelcomeBtn.addEventListener("click", showWelcomeView);
 
@@ -238,7 +280,7 @@ function updateEnrollStatus() {
   if (enrolledCourses.has(activeCourse.id)) {
     enrollBtn.textContent = "Enrolled ✓";
     modalStatus.textContent =
-      "Demo enrollment saved for this session only. No database is connected yet.";
+      "Enrollment saved for this session only. No database is connected yet.";
   } else {
     enrollBtn.textContent = "Enroll Course";
     modalStatus.textContent = "";
@@ -262,7 +304,7 @@ function openCourseModal(courseId) {
   document.getElementById("modal-instructor").textContent =
     "Instructor: " + activeCourse.instructor;
   document.getElementById("modal-price").textContent =
-    "Demo price: " + activeCourse.price;
+    "Price: " + activeCourse.price;
   document.getElementById("modal-description").textContent =
     activeCourse.description;
   document.getElementById("modal-outcomes").innerHTML = activeCourse.outcomes
@@ -321,10 +363,27 @@ if (enrollBtn) {
 }
 
 renderCatalog();
+if (location.hash === "#catalog-view") {
+  showCatalogView();
+} else if (location.hash) {
+  const target = document.querySelector(location.hash);
+  if (target) {
+    navigateToSection(location.hash);
+  }
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#catalog-view") {
+    showCatalogView();
+  } else if (location.hash) {
+    navigateToSection(location.hash);
+  } else {
+    showWelcomeView();
+  }
+});
 const EVENTS = [
   {
     id: "self-take-quizzes",
-    title: "Self-take Quizzes",
+    title: "Self Take Quizzes",
     date: "30 July",
     time: "8:30 AM",
     location: "New York, USA",
@@ -334,7 +393,7 @@ const EVENTS = [
     image: "Images/self-take-quizzes.jpg",
     alt: "Learner completing an online quiz on a laptop",
     description:
-      "Self-take Quizzes is an independent assessment activity designed to help learners evaluate their understanding of the topics they have studied. Participants can answer structured questions, identify areas where they need improvement, and strengthen their knowledge through self-assessment.",
+      "Self Take Quizzes is an independent assessment activity designed to help learners evaluate their understanding of the topics they have studied. Participants can answer structured questions, identify areas where they need improvement, and strengthen their knowledge through self assessment.",
     benefits: [
       "Better understanding of current knowledge.",
       "Identification of learning gaps.",
@@ -375,17 +434,17 @@ const EVENTS = [
     image: "Images/self-practice-projects.jpg",
     alt: "Learner working on a practical coding project",
     description:
-      "Self Practice Projects is a practical learning activity that encourages participants to apply the knowledge and skills they have acquired through independent project work. Participants will work on practical tasks that strengthen their understanding, improve problem-solving abilities, and help them build experience through hands-on learning.",
+      "Self Practice Projects is a practical learning activity that encourages participants to apply the knowledge and skills they have acquired through independent project work. Participants will work on practical tasks that strengthen their understanding, improve problem solving abilities, and help them build experience through hands on learning.",
     benefits: [
       "Practical experience.",
-      "Improved problem-solving skills.",
+      "Improved problem solving skills.",
       "Greater confidence in applying knowledge.",
       "Opportunities to strengthen portfolios.",
     ],
   },
   {
     id: "group-studies-projects",
-    title: "Group Studies & Group Projects",
+    title: "Group Studies and Group Projects",
     date: "29 August",
     time: "9:30 PM",
     location: "Los Angeles, USA",
@@ -395,13 +454,13 @@ const EVENTS = [
     image: "Images/group-studies-projects.jpg",
     alt: "Learners collaborating around a table on a group project",
     description:
-      "Group Studies & Group Projects is a collaborative learning activity that brings participants together to discuss topics, share ideas, solve problems, and work collectively on practical projects. The activity encourages teamwork, communication, knowledge sharing, and collaborative problem-solving.",
+      "Group Studies & Group Projects is a collaborative learning activity that brings participants together to discuss topics, share ideas, solve problems, and work collectively on practical projects. The activity encourages teamwork, communication, knowledge sharing, and collaborative problem solving.",
     benefits: [
       "Improved teamwork skills.",
       "Better communication.",
       "Exposure to different perspectives.",
       "Collaborative project experience.",
-      "Greater confidence in group problem-solving.",
+      "Greater confidence in group problem solving.",
     ],
   },
   {
@@ -410,7 +469,7 @@ const EVENTS = [
     date: "10 September",
     time: "5:00 PM",
     location: "Accra, Ghana",
-    mode: "In-person and online (hybrid)",
+    mode: "In person and online (hybrid)",
     venue: "Amanex Learning Hub / Amanex Virtual Meeting Room",
     audience: "Students, early-career professionals, and learners planning their next career step.",
     image: "Images/career-mentorship-circles.jpg",
@@ -432,7 +491,7 @@ const EVENTS = [
     location: "London, UK",
     mode: "Online review session",
     venue: "Amanex Virtual Portfolio Clinic",
-    audience: "Learners building projects, portfolios, or preparing for internships and entry-level roles.",
+    audience: "Learners building projects, portfolios, or preparing for internships and entry level roles.",
     image: "Images/portfolio-review-clinics.jpg",
     alt: "Professionals reviewing work and project portfolios together",
     description:
@@ -524,7 +583,7 @@ function initEvents() {
       status.textContent =
         "Registration interest noted for " +
         activeEvent.title +
-        ". This is a Phase One demo only and was not saved to a real database.";
+        ". This is a Phase One preview only and was not saved to a real database.";
     });
   }
 }
