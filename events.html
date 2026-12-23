@@ -1,168 +1,275 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Future Events | Amanex Training Institute</title>
-    <link rel="stylesheet" href="courses.css" />
-    <style>
-      body.events-page::before {
-        background-image:
-          linear-gradient(rgba(14, 21, 47, 0.68), rgba(5, 10, 28, 0.8)),
-          url("Images/events-background.jpg");
-        filter: none;
-        transform: none;
-      }
-      .events-page-main {
-        width: min(1200px, 92%);
-        max-width: 1050px;
-        margin: 2rem auto 0;
-      }
-      .events-page-intro {
-        text-align: center;
-        padding: 1.25rem 1rem 0.5rem;
-      }
-      .events-page-intro .feature-head-1 { margin: 0.6rem 0 0.9rem; }
-      .events-page-intro .upgrade-description { margin: 0 auto; max-width: 720px; }
-      .events-page .future-section { width: 100%; margin-top: 1.5rem; }
-      .events-back { display: flex; justify-content: center; margin: 2rem 0 0; }
-    </style>
-  </head>
-  <body class="events-page">
-    <header class="navbar" id="home">
-      <div class="brand">
-        <h2 class="logo">ATI</h2>
-        <p class="brand-name">Amanex Training Institute</p>
-      </div>
-      <input type="checkbox" id="menu-toggle" class="menu-toggle-input" />
-      <label class="menu-toggle" for="menu-toggle" aria-label="Open navigation">
-        <span></span><span></span><span></span>
-      </label>
-      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
-        <a href="courses.html">Home</a>
-        <a href="courses.html#catalog-view">Courses</a>
-        <a href="about.html">About</a>
-        <a href="events.html">Events</a>
-        <a href="courses.html#testimonials">Testimonials</a>
-        <a href="courses.html#faq">FAQ</a>
-        <a class="nav-contact-btn" href="courses.html#contact">CONTACT</a>
-      </nav>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ATI | Events</title>
+
+    <link rel="stylesheet" href="./events.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">ATI</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+
+        <a href="contact.html" class="contact-btn">
+            Contact Us
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+            aria-label="Open navigation menu">
+            ☰
+        </button>
+
     </header>
 
-    <main class="events-page-main">
-      <section class="events-page-intro" aria-labelledby="events-page-heading">
-        <p class="feature-text-1">EVENTS</p>
-        <h1 class="feature-head-1" id="events-page-heading">Future Events</h1>
-        <p class="upgrade-description">
-          Join our upcoming workshops and sessions designed to help you learn, connect, and grow with the ATI community.
+
+    <!-- EVENTS HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">LIFE AT ATI</span>
+
+            <h1>
+                Discover What's
+                <span>Happening</span>
+            </h1>
+
+            <p>
+                From exciting competitions to cultural celebrations,
+                discover the events that bring our learning community
+                together at Amanex Training Institute.
+            </p>
+
+            <a href="#upcoming-events" class="hero-btn">
+                Explore Events →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1000"
+                alt="People celebrating together">
+        </div>
+
+    </section>
+
+
+    <!-- UPCOMING EVENTS -->
+
+    <section class="events-section" id="upcoming-events">
+
+        <div class="section-heading">
+
+            <span>MARK YOUR CALENDAR</span>
+
+            <h2>Upcoming Events</h2>
+
+            <p>
+                Be part of our exciting activities, competitions
+                and special celebrations.
+            </p>
+
+        </div>
+
+
+        <div class="events-container">
+
+
+            <!-- EVENT ONE -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=800"
+                        alt="Cultural festival">
+
+                    <span class="category">CULTURE</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        15 JANUARY 2027
+                    </span>
+
+                    <h3>ATI Cultural Day</h3>
+
+                    <p>
+                        Celebrate African heritage through traditional
+                        clothing, music, dance, food and exciting
+                        cultural performances.
+                    </p>
+
+                    <a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT TWO -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800"
+                        alt="Students in a learning environment">
+
+                    <span class="category">EDUCATION</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        20 FEBRUARY 2027
+                    </span>
+
+                    <h3>Inter-School Quiz</h3>
+
+                    <p>
+                        Test your knowledge in technology, mathematics,
+                        science and general knowledge in an exciting
+                        academic competition.
+                    </p>
+
+<a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT THREE -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800"
+                        alt="Celebration event">
+
+                    <span class="category">CELEBRATION</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        20 MARCH 2027
+                    </span>
+
+                    <h3>ATI Anniversary</h3>
+
+                    <p>
+                        Join us as we celebrate our journey of
+                        education, innovation and excellence with
+                        memorable activities and special moments.
+                    </p>
+
+                    <a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY ATTEND OUR EVENTS -->
+
+    <section class="community-section">
+
+        <div class="community-content">
+
+            <span>MORE THAN LEARNING</span>
+
+            <h2>
+                Creating Memories.
+                Building Connections.
+            </h2>
+
+            <p>
+                At ATI, we believe that education is more than
+                what happens in the classroom. Our events give
+                students opportunities to connect, develop
+                confidence, showcase their talents and create
+                unforgettable memories.
+            </p>
+
+            <a href="about.html">Discover ATI →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h2>ATI</h2>
+
+        <p>
+            Amanex Training Institute
         </p>
-      </section>
 
-      <section class="future-section" id="events-section" aria-label="Future events list">
-        <div class="course-box">
-          <div class="course-box-1">
-            <button type="button" class="course event-card" data-event-id="self-take-quizzes" aria-label="Open Self-take Quizzes details">
-              <img src="Images/self-take-quizzes.jpg" alt="Learner completing an online quiz on a laptop" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">30 Jul</p></div>
-                  <div class="time"><p class="upgrade-description">8:30 AM</p></div>
-                </div>
-                <p class="browse-course-title">Self take Quizzes</p>
-                <div class="loc"><p class="upgrade-description">New York, USA</p></div>
-              </div>
-            </button>
-            <button type="button" class="course event-card" data-event-id="individual-development-sessions" aria-label="Open Individual Development Sessions details">
-              <img src="Images/individual-development-sessions.jpg" alt="Personal development coaching session in an office" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">12 Aug</p></div>
-                  <div class="time"><p class="upgrade-description">7:30 AM</p></div>
-                </div>
-                <p class="browse-course-title">Individual Development Sessions</p>
-                <div class="loc"><p class="upgrade-description">Moscow, Russia</p></div>
-              </div>
-            </button>
-          </div>
-          <div class="course-box-1">
-            <button type="button" class="course event-card" data-event-id="self-practice-projects" aria-label="Open Self Practice Projects details">
-              <img src="Images/self-practice-projects.jpg" alt="Learner working on a practical coding project" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">4 Aug</p></div>
-                  <div class="time"><p class="upgrade-description">4:30 PM</p></div>
-                </div>
-                <p class="browse-course-title">Self Practice Projects</p>
-                <div class="loc"><p class="upgrade-description">Rome, Italy</p></div>
-              </div>
-            </button>
-            <button type="button" class="course event-card" data-event-id="group-studies-projects" aria-label="Open Group Studies and Group Projects details">
-              <img src="Images/group-studies-projects.jpg" alt="Learners collaborating around a table on a group project" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">29 Aug</p></div>
-                  <div class="time"><p class="upgrade-description">9:30 PM</p></div>
-                </div>
-                <p class="browse-course-title">Group Studies &amp; Group Projects</p>
-                <div class="loc"><p class="upgrade-description">Los Angeles, USA</p></div>
-              </div>
-            </button>
-          </div>
-          <div class="course-box-1">
-            <button type="button" class="course event-card" data-event-id="career-mentorship-circles" aria-label="Open Career Mentorship Circles details">
-              <img src="Images/career-mentorship-circles.jpg" alt="Mentor guiding learners during a professional discussion" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">10 Sep</p></div>
-                  <div class="time"><p class="upgrade-description">5:00 PM</p></div>
-                </div>
-                <p class="browse-course-title">Career Mentorship Circles</p>
-                <div class="loc"><p class="upgrade-description">Accra, Ghana</p></div>
-              </div>
-            </button>
-            <button type="button" class="course event-card" data-event-id="portfolio-review-clinics" aria-label="Open Portfolio Review Clinics details">
-              <img src="Images/portfolio-review-clinics.jpg" alt="Professionals reviewing work and project portfolios together" class="future-img" height="240" width="290" />
-              <div class="daloc">
-                <div class="date-time">
-                  <div class="date"><p class="upgrade-description">18 Sep</p></div>
-                  <div class="time"><p class="upgrade-description">3:00 PM</p></div>
-                </div>
-                <p class="browse-course-title">Portfolio Review Clinics</p>
-                <div class="loc"><p class="upgrade-description">London, UK</p></div>
-              </div>
-            </button>
-          </div>
-        </div>
-        <div class="events-back">
-          <a class="aside-btn" href="courses.html">Back to Home</a>
-        </div>
-      </section>
-    </main>
+        <p class="copyright">
+            © 2027 Amanex Training Institute. All rights reserved.
+        </p>
 
-    <div class="course-modal-overlay" id="event-modal" hidden>
-      <div class="course-modal event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
-        <button type="button" class="modal-close" id="event-modal-close" aria-label="Close event details">x</button>
-        <div class="modal-media">
-          <img id="event-modal-image" src="" alt="" />
-        </div>
-        <div class="modal-info">
-          <span class="modal-category">Amanex Event</span>
-          <h2 class="modal-title" id="event-modal-title"></h2>
-          <p class="event-meta-line" id="event-modal-date"></p>
-          <p class="event-meta-line" id="event-modal-time"></p>
-          <p class="event-meta-line" id="event-modal-location"></p>
-          <p class="event-meta-line" id="event-modal-mode"></p>
-          <p class="event-meta-line" id="event-modal-venue"></p>
-          <p class="modal-description" id="event-modal-description"></p>
-          <h3 class="modal-subheading">Benefits / learning outcomes</h3>
-          <ul class="modal-outcomes" id="event-modal-benefits"></ul>
-          <p class="event-meta-line" id="event-modal-audience"></p>
-          <button type="button" class="aside-btn-1" id="event-register-btn">Register for Event</button>
-          <p class="modal-status" id="event-modal-status" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
+    </footer>
 
-    <script src="courses.js" defer></script>
-  </body>
+
+    <!-- MOBILE MENU JAVASCRIPT -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+    </script>
+
+</body>
 </html>
