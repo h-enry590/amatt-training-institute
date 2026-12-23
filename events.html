@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ATI | Events</title>
+
+    <link rel="stylesheet" href="./events.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">ATI</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+
+        <a href="contact.html" class="contact-btn">
+            Contact Us
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+            aria-label="Open navigation menu">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- EVENTS HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">LIFE AT ATI</span>
+
+            <h1>
+                Discover What's
+                <span>Happening</span>
+            </h1>
+
+            <p>
+                From exciting competitions to cultural celebrations,
+                discover the events that bring our learning community
+                together at Amanex Training Institute.
+            </p>
+
+            <a href="#upcoming-events" class="hero-btn">
+                Explore Events →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1000"
+                alt="People celebrating together">
+        </div>
+
+    </section>
+
+
+    <!-- UPCOMING EVENTS -->
+
+    <section class="events-section" id="upcoming-events">
+
+        <div class="section-heading">
+
+            <span>MARK YOUR CALENDAR</span>
+
+            <h2>Upcoming Events</h2>
+
+            <p>
+                Be part of our exciting activities, competitions
+                and special celebrations.
+            </p>
+
+        </div>
+
+
+        <div class="events-container">
+
+
+            <!-- EVENT ONE -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=800"
+                        alt="Cultural festival">
+
+                    <span class="category">CULTURE</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        15 JANUARY 2027
+                    </span>
+
+                    <h3>ATI Cultural Day</h3>
+
+                    <p>
+                        Celebrate African heritage through traditional
+                        clothing, music, dance, food and exciting
+                        cultural performances.
+                    </p>
+
+                    <a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT TWO -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800"
+                        alt="Students in a learning environment">
+
+                    <span class="category">EDUCATION</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        20 FEBRUARY 2027
+                    </span>
+
+                    <h3>Inter-School Quiz</h3>
+
+                    <p>
+                        Test your knowledge in technology, mathematics,
+                        science and general knowledge in an exciting
+                        academic competition.
+                    </p>
+
+<a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- EVENT THREE -->
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800"
+                        alt="Celebration event">
+
+                    <span class="category">CELEBRATION</span>
+
+                </div>
+
+                <div class="event-content">
+
+                    <span class="event-date">
+                        20 MARCH 2027
+                    </span>
+
+                    <h3>ATI Anniversary</h3>
+
+                    <p>
+                        Join us as we celebrate our journey of
+                        education, innovation and excellence with
+                        memorable activities and special moments.
+                    </p>
+
+                    <a href="contact.html" class="event-link">
+                        Learn More <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY ATTEND OUR EVENTS -->
+
+    <section class="community-section">
+
+        <div class="community-content">
+
+            <span>MORE THAN LEARNING</span>
+
+            <h2>
+                Creating Memories.
+                Building Connections.
+            </h2>
+
+            <p>
+                At ATI, we believe that education is more than
+                what happens in the classroom. Our events give
+                students opportunities to connect, develop
+                confidence, showcase their talents and create
+                unforgettable memories.
+            </p>
+
+            <a href="about.html">Discover ATI →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h2>ATI</h2>
+
+        <p>
+            Amanex Training Institute
+        </p>
+
+        <p class="copyright">
+            © 2027 Amanex Training Institute. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- MOBILE MENU JAVASCRIPT -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+    </script>
+
+</body>
+</html>
