@@ -365,20 +365,27 @@
     .aside-btn,
     .aside-btn-1,
     .aside-btn-2 {
-      background: #a6cb43;
-      color: #10121d;
-      border: none;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
       padding: 14px 28px;
       border-radius: 6px;
       font-size: 14px;
       font-weight: bold;
-      transition: 0.3s;
+      transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s,
+        transform 0.3s;
     }
 
     .aside-btn:hover,
     .aside-btn-1:hover,
     .aside-btn-2:hover {
-      background: #f5e9d0;
+      background: rgba(166, 203, 67, 0.28);
+      border-color: #a6cb43;
+      color: #f5e9d0;
+      transform: translateY(-2px);
     }
 
     .upgrade-visual {
@@ -1243,10 +1250,10 @@
   <body class="page-home">
     <!-- NAVIGATION BAR -->
     <header class="navbar">
-      <a href="index.html" class="logo">ATI</a>
+      <a href="Home.html" class="logo">ATI</a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
+        <a href="Home.html">Home</a>
         <a href="courses.html" class="active">Courses</a>
         <a href="about.html">About</a>
         <a href="events.html">Events</a>
