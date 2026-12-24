@@ -1526,17 +1526,47 @@ body.page-faq .faq-answer {
 body.page-faq .faq.open .faq-answer {
   display: block;
 }
+.faq-ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+ /* max-width: 720px;*/
+width:100%;
+  margin-top: 24px;
+}
 
-@media (max-width: 600px) {
-  body.page-faq .faq-section {
-    padding: 60px 5%;
-  }
+.faq-ask-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #292b38;
+  background: #10121d;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+}
 
-  body.page-faq .faq-section .feature-head-1 {
-    font-size: 32px;
+.faq-ask-form textarea:focus {
+  outline: none;
+  border-color: #a6cb43;
+}
+
+.faq-submit-btn {
+  align-self: flex-start;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #a6cb43;
+  color: #10121d;
+  font-weight: 700;
+  cursor: pointer;
+}
+-feedback {argin: 0;g: 60px 5%;    font-size: 32px;
   }
 
   body.page-faq .faq {
     padding: 1rem;
   }
-}

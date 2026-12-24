@@ -13,7 +13,7 @@
       <a href="index.html" class="logo">ATI</a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
+        <a href="Home.html">Home</a>
         <a href="courses.html">Courses</a>
         <a href="about.html">About</a>
         <a href="events.html">Events</a>
@@ -101,10 +101,20 @@
               </p>
             </div>
           </div>
-        </div>
+<form id="faqAskForm" class="faq-ask-form">
+  <textarea
+    id="faqQuestion"
+    name="question"  rows="4"
+    placeholder="Type your question here..."
+    required
+  ></textarea>
+  <button type="submit" class="faq-submit-btn">Send Question</button>
+  <p id="faqFeedback" class="faq-feedback" role="status" aria-live="polite"></p>
+</form>
+        </div
+>
       </div>
     </div>
-
     <!--
       FAQ JAVASCRIPT (write this yourself, inside this page)
       ====================================================
@@ -140,6 +150,8 @@
       Put your finished code inside the <script> tag just below, then remove
       the // from the start of each line to activate it.
     -->
+
+
     <script>
       const faqItems = document.querySelectorAll(".faq");
       faqItems.forEach(function (item) {
@@ -154,6 +166,16 @@
           item.querySelector(".faq-toggle").textContent = isOpen ? "-" : "+";
         });
       });
+
+const faqAskForm = document.getElementById("faqAskForm");
+const faqFeedback = document.getElementById("faqFeedback");
+
+faqAskForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  faqFeedback.textContent = "Thanks! Your question has been noted.";
+  faqAskForm.reset();
+});
+
     </script>
 
     <script>

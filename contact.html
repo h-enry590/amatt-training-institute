@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATI | Contact Us</title>
+    <link rel="stylesheet" href="./contact.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">ATI</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="Home.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Events</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+            ☰
+        </button>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="section-heading">
+            <span class="section-tag">GET IN TOUCH</span>
+            <h1>Contact <span>Amanex</span></h1>
+            <p>
+                Have a question about our courses, upcoming events, or admissions?
+                Send us a message and the ATI team will get back to you.
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <!-- LEFT: CONTACT INFO -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <span class="info-label">EMAIL</span>
+                    <h3>info@amanextraining.edu</h3>
+                    <p>For general inquiries, course info, and support.</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">PHONE</span>
+                    <h3>+233 542 206 6772</h3>
+                    <p>Monday – Friday, 8:00 AM – 5:00 PM GMT.</p>
+                </div>
+
+ <a 
+    href="https://maps.app.goo.gl/ZSi2PSfzL626cnLS6"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="info-card location-card"
+>
+    <span class="info-label">LOCATION</span>
+    <h3>Accra, Ghana</h3>
+    <p>Amanex Training Institute Campus.</p>
+    <span class="map-link">View on Google Maps →</span>
+</a>
+            </div>
+
+            <!-- RIGHT: CONTACT FORM -->
+            <form id="contactForm" class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number (optional)</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="+233 ..."
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic">Subject</label>
+                        <select id="topic" name="topic">
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Course Registration">Course Registration</option>
+                            <option value="Events & Activities">Events & Activities</option>
+                            <option value="Technical Support">Technical Support</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message →</button>
+                <p id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>ATI</h2>
+        <p>Amanex Training Institute</p>
+        <p class="copyright">© 2027 Amanex Training Institute. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+        });
+
+        const contactForm = document.getElementById("contactForm");
+        const contactFeedback = document.getElementById("contactFeedback");
+
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Placeholder until backend/API integration is added later
+            contactFeedback.textContent = "Thank you! Your message has been received.";
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>
