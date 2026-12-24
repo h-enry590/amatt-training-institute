@@ -4,7 +4,129 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Faq-Section</title>
+    <title>FAQ - Amanex Training Institute</title>
+  <style>
+    /* =========================================
+       FAQ PAGE (GREEN ANSWERS)
+    ========================================= */
+
+    body {
+      background: #10121d;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .faq-section {
+      background: #10121d;
+      padding: 90px 7%;
+    }
+
+    .faq-section .upgrade-content {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-section .feature-text-1 {
+      color: #a6cb43;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .faq-section .feature-head-1 {
+      color: #fff;
+      font-size: 44px;
+      line-height: 1.2;
+      margin-bottom: 45px;
+    }
+
+    .faq-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-box-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      transition:
+        border-color 0.3s,
+        background 0.3s;
+    }
+
+    .faq:hover,
+    .faq.open {
+      border-color: #a6cb43;
+      background: #131521;
+    }
+
+    .faq .browse-course-title {
+      color: #f5e9d0;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .faq .faq-toggle {
+      color: #a6cb43;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .faq-answer {
+      display: none;
+      width: 100%;
+      color: #eaf2d4;
+      background: rgba(166, 203, 67, 0.18);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0.25rem 0 0;
+      padding: 1rem 1.25rem;
+    }
+
+    .faq.open .faq-answer {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .faq-section {
+        padding: 60px 5%;
+      }
+
+      .faq-section .feature-head-1 {
+        font-size: 32px;
+      }
+
+      .faq {
+        padding: 1rem;
+      }
+    }
+  </style>
   </head>
   <body class="page-faq">
     <!-- NAVIGATION BAR -->
@@ -28,6 +150,7 @@
       </button>
     </header>
 
+    <main>
     <div class="faq-section">
       <div class="upgrade-content">
         <p class="feature-text-1" id="faq">FAQ</p>
@@ -51,9 +174,8 @@
               <p class="browse-course-title">How do I register for a course?</p>
               <p class="faq-toggle">+</p>
               <p class="faq-answer">
-                Choose a course from the course list, open its details, and
-                select Enroll Course. Full student registration will be
-                available when the account system is launched.
+                Choose a course from the courses page, open its details, and
+                select Enroll Now to reach our contact form.
               </p>
             </div>
             <div class="faq">
@@ -96,50 +218,25 @@
               </p>
               <p class="faq-toggle">+</p>
               <p class="faq-answer">
-                You can reach us through the Contact Us section of this website
-                or through our official social media pages listed in the footer.
+                You can reach us through the Contact Us button on this website
+                or by emailing our admissions team directly.
               </p>
             </div>
           </div>
         </div>
       </div>
     </div>
+    </main>
 
-    <!--
-      FAQ JAVASCRIPT (write this yourself, inside this page)
-      ====================================================
-      Goal: make each .faq item clickable so it shows or hides its .faq-answer,
-      and keeps the layout responsive on phones and desktops.
+    <!-- FOOTER -->
+    <footer class="footer">
+      <h2>ATI</h2>
+      <p>Amanex Training Institute</p>
+      <p class="copyright">
+        &copy; 2027 Amanex Training Institute. All rights reserved.
+      </p>
+    </footer>
 
-      Step 1: Select all FAQ items
-        const faqItems = document.querySelectorAll(".faq");
-
-      Step 2: Listen for a click on each item
-        faqItems.forEach(function (item) {
-          item.addEventListener("click", function () {
-            ...
-          });
-        });
-
-      Step 3: On click, toggle the "open" class on the clicked item
-        item.classList.toggle("open");
-        (The internal CSS above shows .faq-answer when .faq has the "open" class.)
-
-      Step 4: Optional, close the other open items so only one answer shows at a time
-        faqItems.forEach(function (other) {
-          if (other !== item) other.classList.remove("open");
-        });
-
-      Step 5: Change the "+" symbol to "-" when open
-        const toggle = item.querySelector(".faq-toggle");
-        toggle.textContent = item.classList.contains("open") ? "-" : "+";
-
-      Step 6: Responsiveness is already handled by the internal CSS @media rule
-        and .faq { flex-wrap: wrap; } so the answer drops onto its own line.
-
-      Put your finished code inside the <script> tag just below, then remove
-      the // from the start of each line to activate it.
-    -->
     <script>
       const faqItems = document.querySelectorAll(".faq");
       faqItems.forEach(function (item) {

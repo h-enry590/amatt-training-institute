@@ -5,6 +5,1239 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
     <title>Courses - Amanex Training Institute</title>
+  <style>
+    /* =========================================
+       HOME / COURSES PAGE (NEW DESIGN PALETTE)
+    ========================================= */
+
+    body {
+      background: #10121d;
+      color: #fff;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .feature-text-1,
+    .feature-text-2,
+    .feature-text-3 {
+      display: inline-block;
+      color: #a6cb43;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .feature-head-1 {
+      font-size: 40px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .feature-head-2 {
+      color: #a6cb43;
+      font-size: 44px;
+      font-weight: bold;
+    }
+
+    .feature-head-3 {
+      font-size: 34px;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .upgrade-description,
+    .uprade-description,
+    .get-start-text,
+    .feature-text,
+    .feature-texts {
+      color: #aaaab5;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .feature-section {
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    .top-courses-section {
+      background: #131521;
+    }
+
+    .feature-1 {
+      text-align: center;
+      max-width: none;
+      margin: 0 auto 50px;
+    }
+
+    .image-text {
+      max-width: none;
+      width: 100%;
+      margin: 0 auto;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 14px;
+      overflow: hidden;
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .image-text:hover {
+      transform: translateY(-6px);
+      border-color: #a6cb43;
+    }
+
+    .feature-image1 {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .feature-overlay {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px 0;
+    }
+
+    .feature-category,
+    .side-category,
+    .browse-category {
+      display: inline-block;
+      background: #a6cb43;
+      color: #10121d;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .feature-rating,
+    .side-rating,
+    .browse-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #f5e9d0;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .star-icon {
+      color: #a6cb43;
+    }
+
+    .feature-info {
+      padding: 12px 20px 20px;
+    }
+
+    .feature-title {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .feature-instructor {
+      color: #aaaab5;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .feature-price,
+    .price-text,
+    .browse-price {
+      display: inline-block;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .side {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .side-images {
+      display: flex;
+      flex-direction: column;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      overflow: hidden;
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .side-images:hover {
+      transform: translateY(-6px);
+      border-color: #a6cb43;
+    }
+
+    .cards {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .side-text {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .side-category {
+      align-self: flex-start;
+    }
+
+    .side-text .feature-text-3 {
+      color: #fff;
+      font-size: 17px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0;
+    }
+
+    .browse-courses {
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    .browse-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+
+    .browse-title {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .browse-card {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .browse-card:hover,
+    .browse-card.open {
+      transform: translateY(-6px);
+      border-color: #a6cb43;
+    }
+
+    .browse-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .browse-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .browse-card:hover .browse-image img {
+      transform: scale(1.05);
+    }
+
+    .browse-image .browse-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+    }
+
+    .browse-card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .browse-course-title {
+      color: #fff;
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .browse-instructor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #aaaab5;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .browse-instructor img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .browse-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #292b38;
+    }
+
+    .course-toggle {
+      color: #a6cb43;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .course-info {
+      display: none;
+      margin: 14px 0 0;
+      padding: 1rem 1.25rem;
+      color: #eaf2d4;
+      background: rgba(166, 203, 67, 0.18);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .browse-card.open .course-info {
+      display: block;
+    }
+
+    .browse-action {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .aside-btn,
+    .aside-btn-1,
+    .aside-btn-2 {
+      background: #a6cb43;
+      color: #10121d;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .aside-btn:hover,
+    .aside-btn-1:hover,
+    .aside-btn-2:hover {
+      background: #f5e9d0;
+    }
+
+    .upgrade-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .feature-image {
+      max-width: 480px;
+      border-radius: 14px;
+      border: 1px solid #292b38;
+    }
+
+    .upgrade-content {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .upgrade-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+      text-align: left;
+    }
+
+    .upgrade-benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .upgrade-check {
+      color: #a6cb43;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .mission-section {
+      padding: 90px 7%;
+      background: #131521;
+      text-align: center;
+    }
+
+    .mission-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 45px;
+    }
+
+    .mission-card {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 30px 24px;
+    }
+
+    .mission-image {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .mission {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 55px;
+      text-align: center;
+    }
+
+    .stat {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 24px 16px;
+    }
+
+    .work-section {
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    .work-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 45px;
+    }
+
+    .cards-2 {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card-num {
+      margin-top: 18px;
+    }
+
+    .get-start {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      margin-top: 60px;
+      padding: 40px;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 14px;
+    }
+
+    .get-start-2 {
+      max-width: 420px;
+    }
+
+    .future-section {
+      padding: 90px 7%;
+      background: #131521;
+    }
+
+    .upgrade-text,
+    .future {
+      max-width: 650px;
+      margin: 0 auto 45px;
+      text-align: center;
+    }
+
+    .course-box {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course-box-1 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .future-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .daloc {
+      padding: 18px;
+    }
+
+    .date-time {
+      display: flex;
+      gap: 16px;
+      color: #a6cb43;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .loc {
+      color: #aaaab5;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      margin-top: 70px;
+    }
+
+    .testimonials > img {
+      border-radius: 14px;
+      border: 1px solid #292b38;
+    }
+
+    .bottom-text {
+      margin-top: 20px;
+    }
+
+    .speech {
+      padding: 90px 7%;
+      background: #10121d;
+      text-align: center;
+    }
+
+    .speech-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .speech-box {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .apostrophe {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 12px;
+    }
+
+    .person-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .person-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .bottom-images {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 45px 7%;
+      background: #131521;
+    }
+
+    .bottom-images img {
+      max-height: 36px;
+      width: auto;
+    }
+
+    .download-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .become-section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding: 90px 7%;
+      background: #131521;
+    }
+
+    .all {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 14px;
+      padding: 40px;
+    }
+
+    .faq-section {
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    @media (max-width: 1000px) {
+      .side,
+      .browse-grid,
+      .mission-box,
+      .work-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .speech-boxes,
+      .statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 750px) {
+      .feature-head-1,
+      .browse-title {
+        font-size: 32px;
+      }
+
+      .side,
+      .browse-grid,
+      .mission-box,
+      .work-cards,
+      .course-box,
+      .course-box-1,
+      .testimonials,
+      .speech-boxes,
+      .download-section,
+      .become-section,
+      .statistics {
+        grid-template-columns: 1fr;
+      }
+
+      .get-start {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+      }
+    }
+
+    /* =========================================
+       COURSES PAGE ENHANCEMENTS & POP-UP
+    ========================================= */
+
+    .courses-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+      padding: 90px 7% 20px;
+      background: #10121d;
+    }
+
+    .courses-hero-content {
+      max-width: 820px;
+    }
+
+    .courses-hero h1 {
+      font-size: 54px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .courses-hero h1 span {
+      color: #a6cb43;
+      display: block;
+    }
+
+    .courses-hero-btn {
+      display: inline-block;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      font: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 14px 28px;
+      border-radius: 6px;
+      transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s,
+        transform 0.3s;
+    }
+
+    .courses-hero-btn:hover {
+      background: rgba(166, 203, 67, 0.28);
+      border-color: #a6cb43;
+      color: #f5e9d0;
+      transform: translateY(-2px);
+    }
+
+    .courses-hero-highlights {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      width: min(880px, 100%);
+    }
+
+    .courses-hero-highlights > div {
+      flex: 1 1 200px;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .courses-hero-highlights strong {
+      font-size: 26px;
+      color: #a6cb43;
+    }
+
+    .courses-hero-highlights span {
+      color: #aaaab5;
+      font-size: 13px;
+    }
+
+    .courses-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .courses-pyramid span {
+      display: block;
+      color: #aaaab5;
+      line-height: 1.5;
+    }
+
+    .courses-pyramid span:nth-child(1) {
+      color: #a6cb43;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .courses-pyramid span:nth-child(2) {
+      font-size: 16px;
+    }
+
+    .courses-pyramid span:nth-child(3) {
+      color: #eaf2d4;
+      font-size: 18px;
+    }
+
+    .courses-pyramid span:nth-child(4) {
+      font-size: 20px;
+    }
+
+    .courses-pyramid span:nth-child(5) {
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .courses-section-note {
+      color: #aaaab5;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .course-trigger {
+      cursor: pointer;
+      transition:
+        filter 0.3s ease,
+        transform 0.4s ease;
+    }
+
+    .course-trigger:hover,
+    .course-trigger:focus-visible {
+      filter: brightness(1.12);
+      outline: 2px solid #a6cb43;
+      outline-offset: -2px;
+    }
+
+    .image-text:hover .feature-image1,
+    .side-images:hover .cards {
+      transform: scale(1.03);
+    }
+
+    .courses-why {
+      padding: 90px 7%;
+      background: #10121d;
+    }
+
+    .courses-why-lead {
+      color: #aaaab5;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto 50px;
+    }
+
+    .courses-why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .courses-why-card {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 12px;
+      padding: 30px 26px;
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .courses-why-card:hover {
+      transform: translateY(-6px);
+      border-color: #a6cb43;
+    }
+
+    .why-icon {
+      display: inline-block;
+      color: #a6cb43;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .courses-why-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .courses-why-card p {
+      color: #aaaab5;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .courses-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      margin-top: 50px;
+      padding: 40px;
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 14px;
+    }
+
+    .courses-cta h3 {
+      font-size: 26px;
+      margin: 8px 0;
+    }
+
+    .courses-cta p:last-child {
+      color: #aaaab5;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .courses-cta-btn {
+      flex-shrink: 0;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s,
+        transform 0.3s;
+    }
+
+    .courses-cta-btn:hover {
+      background: rgba(166, 203, 67, 0.28);
+      border-color: #a6cb43;
+      color: #f5e9d0;
+      transform: translateY(-2px);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .course-modal[hidden] {
+      display: none;
+    }
+
+    .course-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .course-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 9, 15, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .course-modal-box {
+      position: relative;
+      z-index: 1;
+      width: min(960px, 100%);
+      max-height: min(88vh, 720px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #151722;
+      border: 1px solid #343747;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      animation: modalPop 0.25s ease;
+    }
+
+    .course-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #343747;
+      border-radius: 50%;
+      background: rgba(16, 18, 29, 0.85);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+    }
+
+    .course-modal-close:hover {
+      background: #a6cb43;
+      border-color: #a6cb43;
+      color: #10121d;
+    }
+
+    .course-modal-image {
+      position: relative;
+      min-height: 420px;
+      background: #10121d;
+      overflow: hidden;
+    }
+
+    .course-modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
+    }
+
+    .course-modal-image .modal-category {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: #a6cb43;
+      color: #10121d;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .course-modal-details {
+      padding: 36px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-modal-details .feature-text-1 {
+      margin-bottom: 10px;
+    }
+
+    .course-modal-details h2 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      color: #aaaab5;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .modal-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #f5e9d0;
+      font-weight: bold;
+    }
+
+    .modal-price {
+      align-self: flex-start;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .modal-description {
+      color: #aaaab5;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .modal-outcomes-title {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #f5e9d0;
+    }
+
+    .modal-outcomes {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .modal-outcomes li {
+      position: relative;
+      padding-left: 24px;
+      color: #eaf2d4;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .modal-outcomes li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: #a6cb43;
+      font-weight: bold;
+    }
+
+    .modal-enroll-btn {
+      display: block;
+      text-align: center;
+      margin-top: auto;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .modal-enroll-btn:hover {
+      background: rgba(166, 203, 67, 0.28);
+      border-color: #a6cb43;
+      color: #f5e9d0;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(166, 203, 67, 0.25);
+    }
+
+    @media (max-width: 1000px) {
+      .courses-hero {
+        gap: 26px;
+        padding: 70px 5% 20px;
+      }
+
+      .courses-why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 750px) {
+      .courses-hero h1 {
+        font-size: 38px;
+      }
+
+      .courses-pyramid span:nth-child(3),
+      .courses-pyramid span:nth-child(4),
+      .courses-pyramid span:nth-child(5) {
+        font-size: 16px;
+      }
+
+      .courses-hero-highlights {
+        flex-direction: column;
+      }
+
+      .courses-why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .courses-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px;
+      }
+
+      .course-modal-box {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .course-modal-image {
+        min-height: 220px;
+        height: 220px;
+      }
+
+      .course-modal-details {
+        padding: 26px 22px;
+        overflow-y: visible;
+      }
+    }
+  </style>
   </head>
 
   <body class="page-home">
@@ -27,54 +1260,88 @@
         &#9776;
       </button>
     </header>
+
     <main>
-      <div class="feature-section top-courses-section">
+      <!-- COURSES INTRO -->
+      <section class="courses-hero">
+        <div class="courses-hero-content">
+          <span class="section-tag">LEARN WITH PURPOSE</span>
+          <h1>Skills That <span>Open Doors</span></h1>
+          <div class="courses-pyramid">
+            <span>Learn by Doing</span>
+            <span>Turn curiosity into real capability.</span>
+            <span>Build practical skills with experienced instructors.</span>
+            <span>Work on hands-on projects that prove what you can do.</span>
+            <span>From your first lesson to your first finished project, step confidently toward the future you are building.</span>
+          </div>
+          <button type="button" class="courses-hero-btn" id="browseCoursesBtn">Browse Courses</button>
+        </div>
+        <div class="courses-hero-highlights">
+          <div><strong>10</strong><span>Practical Courses</span></div>
+          <div><strong>7</strong><span>Skill Categories</span></div>
+          <div><strong>4.7&#9733;</strong><span>Average Rating</span></div>
+        </div>
+      </section>
+
+      <div class="feature-section top-courses-section" id="courses">
         <div class="feature-1">
           <p class="feature-text-1">BROWSE ALL COURSES</p>
-          <h2 class="feature-head-1">Explore Courses </h2>
+          <h2 class="feature-head-1">Explore Courses</h2>
+          <p class="courses-section-note">
+            From your first lesson to your first finished project, every course
+            is built to turn curiosity into real capability. Learn practical
+            skills, work with experienced instructors, and take a confident
+            step toward the future you are building.
+          </p>
 
           <div class="image-text">
             <img
-              class="feature-image1"
+              class="feature-image1 course-trigger"
               src="Images/Bitmap (18).png"
-              alt="Featured course"
+              alt="Figma for Beginners"
+              data-course="figma-beginners"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Figma for Beginners"
             />
 
             <div class="feature-overlay">
               <div class="feature-category">Design</div>
 
               <div class="feature-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.9</span>
               </div>
             </div>
             <div class="feature-info">
               <h3 class="feature-title">Figma for Beginners</h3>
-              <p class="feature-instructor">● Selorm Morkete</p>
+              <p class="feature-instructor">&#9679; Selorm Morkete</p>
             </div>
 
             <div class="feature-price">GH&#8373; 450</div>
           </div>
         </div>
 
-        <div class="side" aria-label="Featured skills, scroll to see all seven">
+        <div class="side" aria-label="Featured courses, click an image for details">
           <div class="side-images">
             <img
               src="Images/Bitmap (19).png"
-              alt="UI/UX Design course"
-              class="cards"
+              alt="UI/UX Design Essentials"
+              class="cards course-trigger"
+              data-course="ui-ux-design"
+              tabindex="0"
+              role="button"
+              aria-label="View details for UI/UX Design Essentials"
             />
 
             <div class="side-text">
               <div class="side-category">Design</div>
               <h5 class="feature-text-3">UI/UX Design Essentials</h5>
-              <h5 class="feature-text-3">
-                Create intuitive digital experiences.
-              </h5>
-              <h5 class="feature-texts">● Muni Kellen</h5>
+              <h5 class="feature-text-3">Create intuitive digital experiences.</h5>
+              <h5 class="feature-texts">&#9679; Muni Kellen</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.7</span>
               </div>
 
@@ -85,18 +1352,22 @@
           <div class="side-images">
             <img
               src="Images/Bitmap (20).png"
-              alt="Web development course"
-              class="cards"
+              alt="Modern Web Development"
+              class="cards course-trigger"
+              data-course="web-development"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Modern Web Development"
             />
 
             <div class="side-text">
               <div class="side-category">Development</div>
               <h5 class="feature-text-3">Modern Web Development</h5>
-              <h5 class="feature-text">Build responsive websites.</h5>
-              <h5 class="feature-texts">● Noah M. Kwarteng</h5>
+              <h5 class="feature-text-3">Build responsive websites.</h5>
+              <h5 class="feature-texts">&#9679; Noah M. Kwarteng</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.8</span>
               </div>
 
@@ -107,20 +1378,22 @@
           <div class="side-images">
             <img
               src="Images/Bitmap (21).png"
-              alt="Digital business course"
-              class="cards"
+              alt="Digital Business Skills"
+              class="cards course-trigger"
+              data-course="digital-business"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Digital Business Skills"
             />
 
             <div class="side-text">
               <div class="side-category">Business</div>
               <h5 class="feature-text-3">Digital Business Skills</h5>
-              <h5 class="feature-text-3">
-                Practical skills for the workplace.
-              </h5>
-              <h5 class="feature-texts">● Samuel Nyarko</h5>
+              <h5 class="feature-text-3">Practical skills for the workplace.</h5>
+              <h5 class="feature-texts">&#9679; Samuel Nyarko</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.5</span>
               </div>
 
@@ -130,25 +1403,23 @@
 
           <div class="side-images">
             <img
-              src="Images/cybersecurity-fundamentals.jpg"
-              onerror="
-                this.onerror = null;
-                this.src = 'Images/Bitmap (22).png';
-              "
-              alt="Cybersecurity training"
-              class="cards"
+              src="Images/Bitmap (22).png"
+              alt="Cybersecurity Fundamentals"
+              class="cards course-trigger"
+              data-course="cybersecurity-systems"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Cybersecurity Fundamentals"
             />
 
             <div class="side-text">
               <div class="side-category">Security</div>
               <h5 class="feature-text-3">Cybersecurity Fundamentals</h5>
-              <h5 class="feature-text-3">
-                Protect systems and digital information.
-              </h5>
-              <h5 class="feature-texts">● Adriana Burros</h5>
+              <h5 class="feature-text-3">Protect systems and digital information.</h5>
+              <h5 class="feature-texts">&#9679; Adriana Burros</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.9</span>
               </div>
 
@@ -158,25 +1429,23 @@
 
           <div class="side-images">
             <img
-              src="Images/python-programming.jpg"
-              onerror="
-                this.onerror = null;
-                this.src = 'Images/Bitmap (25).png';
-              "
-              alt="Python programming course"
-              class="cards"
+              src="Images/Bitmap (25).png"
+              alt="Python Programming Essentials"
+              class="cards course-trigger"
+              data-course="python-programming"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Python Programming Essentials"
             />
 
             <div class="side-text">
               <div class="side-category">Programming</div>
               <h5 class="feature-text-3">Python Programming Essentials</h5>
-              <h5 class="feature-text-3">
-                Write clean programs and automate tasks.
-              </h5>
-              <h5 class="feature-texts">● Kwame Mensah</h5>
+              <h5 class="feature-text-3">Write clean programs and automate tasks.</h5>
+              <h5 class="feature-texts">&#9679; Kwame Mensah</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.6</span>
               </div>
 
@@ -186,25 +1455,23 @@
 
           <div class="side-images">
             <img
-              src="Images/digital-marketing.jpg"
-              onerror="
-                this.onerror = null;
-                this.src = 'Images/Bitmap (21).png';
-              "
-              alt="Digital marketing course"
-              class="cards"
+              src="Images/Bitmap (21).png"
+              alt="Digital Marketing Fundamentals"
+              class="cards course-trigger"
+              data-course="digital-marketing"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Digital Marketing Fundamentals"
             />
 
             <div class="side-text">
               <div class="side-category">Marketing</div>
               <h5 class="feature-text-3">Digital Marketing Fundamentals</h5>
-              <h5 class="feature-text-3">
-                Promote brands and measure online growth.
-              </h5>
-              <h5 class="feature-texts">● Akosua Frimpong</h5>
+              <h5 class="feature-text-3">Promote brands and measure online growth.</h5>
+              <h5 class="feature-texts">&#9679; Akosua Frimpong</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.7</span>
               </div>
 
@@ -214,48 +1481,49 @@
 
           <div class="side-images">
             <img
-              src="Images/database-management.jpg"
-              onerror="
-                this.onerror = null;
-                this.src = 'Images/Bitmap (23).png';
-              "
-              alt="Database management course"
-              class="cards"
+              src="Images/Bitmap (23).png"
+              alt="Database Management"
+              class="cards course-trigger"
+              data-course="database-management"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Database Management"
             />
 
             <div class="side-text">
               <div class="side-category">Data</div>
               <h5 class="feature-text-3">Database Management</h5>
-              <h5 class="feature-text-3">
-                Store, query, and organise data safely.
-              </h5>
-              <h5 class="feature-texts">● Yaw Boateng</h5>
+              <h5 class="feature-text-3">Store, query, and organise data safely.</h5>
+              <h5 class="feature-texts">&#9679; Yaw Boateng</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.8</span>
               </div>
 
               <div class="price-text">GH&#8373; 350</div>
             </div>
           </div>
+
           <div class="side-images">
             <img
               src="Images/Bitmap (22).png"
-              alt="Cybersecurity course"
-              class="cards"
+              alt="Cybersecurity Fundamentals"
+              class="cards course-trigger"
+              data-course="cybersecurity-networks"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Cybersecurity Fundamentals"
             />
 
             <div class="side-text">
               <div class="side-category">Security</div>
               <h5 class="feature-text-3">Cybersecurity Fundamentals</h5>
-              <h5 class="feature-text-3">
-                Protect accounts, networks, and data.
-              </h5>
-              <h5 class="feature-texts">● Adriana Burros</h5>
+              <h5 class="feature-text-3">Protect accounts, networks, and data.</h5>
+              <h5 class="feature-texts">&#9679; Adriana Burros</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.9</span>
               </div>
 
@@ -266,20 +1534,22 @@
           <div class="side-images">
             <img
               src="Images/Bitmap (23).png"
-              alt="Data analytics course"
-              class="cards"
+              alt="Data Analytics with Python"
+              class="cards course-trigger"
+              data-course="data-analytics"
+              tabindex="0"
+              role="button"
+              aria-label="View details for Data Analytics with Python"
             />
 
             <div class="side-text">
               <div class="side-category">Data</div>
               <h5 class="feature-text-3">Data Analytics with Python</h5>
-              <h5 class="feature-text-3">
-                Turn raw data into clear decisions.
-              </h5>
-              <h5 class="feature-texts">● Muhammed Isa</h5>
+              <h5 class="feature-text-3">Turn raw data into clear decisions.</h5>
+              <h5 class="feature-texts">&#9679; Muhammed Isa</h5>
 
               <div class="side-rating">
-                <span class="star-icon">★</span>
+                <span class="star-icon">&#9733;</span>
                 <span class="rating-number">4.7</span>
               </div>
 
@@ -289,667 +1559,90 @@
         </div>
       </div>
 
-      <!--<section class="browse-courses" id="courses">
-        <div class="browse-heading">
-          <p class="feature-text-1">BROWSE ALL COURSES</p>
-          <h2 class="browse-title">12 Practical Courses to Explore</h2>
-          <p class="upgrade-description">
-            Select any course card to view its description, learning outcomes,
-            instructor, and price.
+      <!-- WHY LEARN AT ATI -->
+      <section class="courses-why">
+        <div class="upgrade-content">
+          <p class="feature-text-1">WHY LEARN WITH ATI</p>
+          <h2 class="feature-head-1">More Than a Course. A Starting Point.</h2>
+          <p class="courses-why-lead">
+            Every program is built around practical outcomes, supportive
+            instructors, and a community that keeps you moving forward.
           </p>
         </div>
-
-        <div class="browse-grid">
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/cybersecurity-fundamentals.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (22).png';
-                "
-                alt="Cybersecurity Fundamentals"
-              />
-
-              <div class="browse-category">Security</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Cybersecurity Fundamentals</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-1.jpg" alt="Instructor" />
-                <span>Adriana Burros</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.9</span>
-                </div>
-
-                <div class="browse-price">GH₵ 300</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Learn how to protect accounts, networks, and digital
-                  information from common online threats.
-                </p>
-                <ul>
-                  <li>understand common cyber threats</li>
-                  <li>apply strong password and access practices</li>
-                  <li>recognise phishing and social engineering</li>
-                  <li>protect personal and organisational data</li>
-                </ul>
-              </div>
-            </div>
+        <div class="courses-why-grid">
+          <div class="courses-why-card">
+            <span class="why-icon">01</span>
+            <h3>Learn by Doing</h3>
+            <p>
+              Build real projects and practice the exact skills employers and
+              clients look for, instead of only reading theory.
+            </p>
           </div>
-
-       
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/data-analytics.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (23).png';
-                "
-                alt="Data Analytics with Python"
-              />
-
-              <div class="browse-category">Data</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Data Analytics with Python</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-2.jpg" alt="Instructor" />
-                <span>Muhammed Isa</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.7</span>
-                </div>
-
-                <div class="browse-price">GH₵ 380</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Turn raw data into clear charts and decisions using practical
-                  analysis methods and Python.
-                </p>
-                <ul>
-                  <li>clean and organise datasets</li>
-                  <li>create charts and dashboards</li>
-                  <li>summarise findings clearly</li>
-                  <li>use Python libraries for basic analysis</li>
-                </ul>
-              </div>
-            </div>
+          <div class="courses-why-card">
+            <span class="why-icon">02</span>
+            <h3>Guided by Practitioners</h3>
+            <p>
+              Our instructors bring hands-on experience into every lesson so
+              you can learn from real workflows and avoid common pitfalls.
+            </p>
           </div>
-
-         
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/python-programming.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (25).png';
-                "
-                alt="Python Programming Essentials"
-              />
-
-              <div class="browse-category">Programming</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Python Programming Essentials</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-3.jpg" alt="Instructor" />
-                <span>Kwame Mensah</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.6</span>
-                </div>
-
-                <div class="browse-price">GH₵ 350</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Build a solid foundation in Python for problem solving,
-                  automation, and further technology study.
-                </p>
-                <ul>
-                  <li>write variables, conditions, and loops</li>
-                  <li>use functions and lists</li>
-                  <li>read and write simple files</li>
-                  <li>build small automation scripts</li>
-                </ul>
-              </div>
-            </div>
+          <div class="courses-why-card">
+            <span class="why-icon">03</span>
+            <h3>Grow With a Community</h3>
+            <p>
+              Join peers who share your ambition, take part in ATI events, and
+              turn new skills into lasting connections.
+            </p>
           </div>
-
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/cloud-computing.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (24).png';
-                "
-                alt="Cloud Computing Essentials"
-              />
-
-              <div class="browse-category">Cloud</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Cloud Computing Essentials</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-4.jpg" alt="Instructor" />
-                <span>Kelvin Andy Brown</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.8</span>
-                </div>
-
-                <div class="browse-price">GH₵ 420</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Understand how cloud services store data, run applications,
-                  and support modern organisations.
-                </p>
-                <ul>
-                  <li>explain core cloud service models</li>
-                  <li>understand virtual machines and storage</li>
-                  <li>recognise basic cloud security practices</li>
-                  <li>compare common cloud providers</li>
-                </ul>
-              </div>
-            </div>
+        </div>
+        <div class="courses-cta">
+          <div>
+            <p class="feature-text-1">READY TO BEGIN?</p>
+            <h3>Your next skill is one click away.</h3>
+            <p>Choose a course above and enroll, or reach out and we will help you pick the right path.</p>
           </div>
-
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/artificial-intelligence.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (25).png';
-                "
-                alt="Artificial Intelligence & Machine Learning"
-              />
-
-              <div class="browse-category">AI & ML</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">
-                Artificial Intelligence & Machine Learning
-              </h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-1.jpg" alt="Instructor" />
-                <span>Stephanie Putrie</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.6</span>
-                </div>
-
-                <div class="browse-price">GH₵ 480</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Explore how intelligent systems learn from data and solve real
-                  world problems responsibly.
-                </p>
-                <ul>
-                  <li>describe core AI and machine learning ideas</li>
-                  <li>understand training and testing data</li>
-                  <li>recognise common model evaluation measures</li>
-                  <li>discuss ethical use of AI</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-         
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/ui-ux-design.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (19).png';
-                "
-                alt="UI/UX Design Essentials"
-              />
-
-              <div class="browse-category">Design</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">UI/UX Design Essentials</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-2.jpg" alt="Instructor" />
-                <span>Muni Kellen</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.7</span>
-                </div>
-
-                <div class="browse-price">GH₵ 320</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Design clear, user-friendly interfaces by combining research,
-                  wireframes, and prototyping.
-                </p>
-                <ul>
-                  <li>understand user-centred design</li>
-                  <li>create wireframes and layouts</li>
-                  <li>build simple interactive prototypes</li>
-                  <li>apply visual hierarchy and accessibility basics</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-         
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/web-development.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (20).png';
-                "
-                alt="Modern Web Development"
-              />
-
-              <div class="browse-category">Development</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Modern Web Development</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-3.jpg" alt="Instructor" />
-                <span>Noah M. Kwarteng</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.8</span>
-                </div>
-
-                <div class="browse-price">GH₵ 420</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Build responsive, accessible websites with semantic HTML,
-                  modern CSS, and JavaScript.
-                </p>
-                <ul>
-                  <li>structure pages with semantic HTML</li>
-                  <li>style responsive layouts with CSS</li>
-                  <li>add interactivity with JavaScript</li>
-                  <li>publish a simple website online</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/digital-marketing.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (21).png';
-                "
-                alt="Digital Marketing Fundamentals"
-              />
-
-              <div class="browse-category">Marketing</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">
-                Digital Marketing Fundamentals
-              </h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-4.jpg" alt="Instructor" />
-                <span>Akosua Frimpong</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.7</span>
-                </div>
-
-                <div class="browse-price">GH₵ 250</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Learn how to reach audiences online through content, social
-                  media, and basic campaign measurement.
-                </p>
-                <ul>
-                  <li>identify target audiences</li>
-                  <li>plan simple content and social campaigns</li>
-                  <li>understand search and email marketing basics</li>
-                  <li>read basic campaign performance metrics</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/database-management.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (23).png';
-                "
-                alt="Database Management"
-              />
-
-              <div class="browse-category">Data</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Database Management</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-1.jpg" alt="Instructor" />
-                <span>Yaw Boateng</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.8</span>
-                </div>
-
-                <div class="browse-price">GH₵ 350</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Learn how data is stored, queried, and protected in relational
-                  database systems.
-                </p>
-                <ul>
-                  <li>understand tables, keys, and relationships</li>
-                  <li>write basic queries</li>
-                  <li>design a simple database schema</li>
-                  <li>apply data integrity and backup principles</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/project-management.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (21).png';
-                "
-                alt="Project Management Essentials"
-              />
-
-              <div class="browse-category">Business</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Project Management Essentials</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-2.jpg" alt="Instructor" />
-                <span>Samuel Nyarko</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.5</span>
-                </div>
-
-                <div class="browse-price">GH₵ 350</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Plan, organise, and track projects from start to finish using
-                  practical team workflows.
-                </p>
-                <ul>
-                  <li>define project scope and milestones</li>
-                  <li>create a simple task schedule</li>
-                  <li>use Kanban and progress tracking</li>
-                  <li>communicate risks and progress clearly</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-         
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/graphic-design.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (19).png';
-                "
-                alt="Graphic Design & Branding"
-              />
-
-              <div class="browse-category">Design</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Graphic Design & Branding</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-3.jpg" alt="Instructor" />
-                <span>Selorm Morkete</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.8</span>
-                </div>
-
-                <div class="browse-price">GH₵ 300</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Create visual identities, posters, and social media graphics
-                  with practical design tools and clear layout principles.
-                </p>
-                <ul>
-                  <li>apply layout and colour principles</li>
-                  <li>design logos and brand assets</li>
-                  <li>prepare print and social graphics</li>
-                  <li>present work in a simple portfolio</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          
-          <div class="browse-card">
-            <div class="browse-image">
-              <img
-                src="Images/solar-pv.jpg"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'Images/Bitmap (27).png';
-                "
-                alt="Solar PV Installation"
-              />
-
-              <div class="browse-category">Technical</div>
-            </div>
-
-            <div class="browse-card-content">
-              <h3 class="browse-course-title">Solar PV Installation</h3>
-
-              <div class="browse-instructor">
-                <img src="Images/instructor-4.jpg" alt="Instructor" />
-                <span>Kojo Boateng</span>
-              </div>
-
-              <div class="browse-card-footer">
-                <div class="browse-rating">
-                  <span class="star-icon">★</span>
-                  <span>4.7</span>
-                </div>
-
-                <div class="browse-price">GH₵ 420</div>
-              </div>
-
-              <span class="course-toggle">+</span>
-              <div class="course-info">
-                <p>
-                  Learn the fundamentals of solar power systems, component
-                  sizing, safe installation practice, and basic maintenance.
-                </p>
-                <ul>
-                  <li>identify solar system components</li>
-                  <li>size a small solar PV setup</li>
-                  <li>follow electrical safety procedures</li>
-                  <li>perform routine system checks</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <a href="contact.html" class="courses-cta-btn">Get In Touch</a>
         </div>
       </section>
     </main>
 
-    
-      COURSE INFORMATION JAVASCRIPT (write this yourself, inside this page)
+    <!-- COURSE DETAILS POP-UP -->
+    <div class="course-modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="course-modal-backdrop" data-close-modal></div>
+      <div class="course-modal-box">
+        <button type="button" class="course-modal-close" id="modalClose" aria-label="Close course details">&times;</button>
 
-      Goal: make each .browse-card clickable so it shows its .course-info panel
-      and changes the "+" symbol to "-".
+        <div class="course-modal-image">
+          <img id="modalImage" src="" alt="" />
+          <span class="modal-category" id="modalCategory"></span>
+        </div>
 
-      Step 1: Select all course cards
-        const cards = document.querySelectorAll(".browse-card");
+        <div class="course-modal-details">
+          <p class="feature-text-1" id="modalEyebrow">COURSE DETAILS</p>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-meta">
+            <span class="modal-rating"><span class="star-icon">&#9733;</span> <span id="modalRating"></span></span>
+            <span class="modal-instructor" id="modalInstructor"></span>
+          </div>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="modal-description" id="modalDescription"></p>
+          <h3 class="modal-outcomes-title">What You Will Learn</h3>
+          <ul class="modal-outcomes" id="modalOutcomes"></ul>
 
-      Step 2: Listen for a click on each card
-        cards.forEach(function (card) {
-          card.addEventListener("click", function () {
-            ...
-          });
-        });
+          <a href="contact.html" class="modal-enroll-btn" id="modalEnroll">Enroll Now</a>
+        </div>
+      </div>
+    </div>
 
-      Step 3: Close the other open cards so only one panel shows at a time
-            cards.forEach(function (other) {
-              if (other !== card) {
-                other.classList.remove("open");
-                other.querySelector(".course-toggle").textContent = "+";
-              }
-            });
-
-      Step 4: Toggle the "open" class on the clicked card
-            const isOpen = card.classList.toggle("open");
-
-      Step 5: Change the "+" symbol to "-" when open
-            card.querySelector(".course-toggle").textContent = isOpen ? "-" : "+";
-
-      Step 6: Styling is already in styles.css under body.page-home:
-            .course-info { display: none; } with green background and padding,
-            .browse-card.open .course-info { display: block; }
-
-      Put your finished code inside the <script> tag just below, then remove
-      the // from the start of each line to activate it.
-    -->
-   
-    </script>
-
-    <script>
-      const menuBtn = document.getElementById("menuBtn");
-      const navLinks = document.getElementById("navLinks");
-      menuBtn.addEventListener("click", function () {
-        navLinks.classList.toggle("show");
-      });
-
-      const cards = document.querySelectorAll(".browse-card");
-      cards.forEach(function (card) {
-        card.addEventListener("click", function () {
-          cards.forEach(function (other) {
-            if (!other == card) {other.classList.remove("open");
-            other.queryselector(".course-toggle").textContent = "+";
-            }
-          });
-          const isOpen = card.classList.togggle("open");
-          card.query(".course-toggle").textContent = isOpen ? "-": "+";
-        });
-      });
-    </script>
     <!-- FOOTER -->
     <footer class="footer">
       <h2>ATI</h2>
       <p>Amanex Training Institute</p>
       <p class="copyright">
-        c 2027 Amanex Training Institute. All rights reserved.
+        &copy; 2027 Amanex Training Institute. All rights reserved.
       </p>
     </footer>
+
+    <script src="courses.js"></script>
   </body>
 </html>

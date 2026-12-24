@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* =========================================
+       TESTIMONIALS PAGE
+    ========================================= */
+
+    body {
+      background: #10121d;
+      color: #fff;
+    }
+
+    .testi-hero {
+      padding: 90px 7% 50px;
+      text-align: center;
+    }
+
+    .testi-hero h1 {
+      font-size: 48px;
+      margin: 14px 0;
+      line-height: 1.2;
+    }
+
+    .testi-hero h1 span {
+      color: #a6cb43;
+    }
+
+    .testi-hero p {
+      color: #aaaab5;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      padding: 0 7% 90px;
+    }
+
+    .testi-card {
+      background: #151722;
+      border: 1px solid #292b38;
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-6px);
+      border-color: #a6cb43;
+    }
+
+    .testi-stars {
+      color: #a6cb43;
+      letter-spacing: 3px;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .testi-quote {
+      color: #eaf2d4;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 26px;
+    }
+
+    .testi-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid #292b38;
+    }
+
+    .testi-person img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #a6cb43;
+    }
+
+    .testi-avatar {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(166, 203, 67, 0.14);
+      border: 2px solid #a6cb43;
+      color: #a6cb43;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testi-person strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .testi-person span {
+      color: #aaaab5;
+      font-size: 13px;
+    }
+
+    .testi-cta {
+      padding: 80px 7%;
+      background: #131521;
+      text-align: center;
+    }
+
+    .testi-cta h2 {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .testi-cta p {
+      color: #aaaab5;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .testi-cta a {
+      display: inline-block;
+      background: rgba(166, 203, 67, 0.14);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s,
+        transform 0.3s;
+    }
+
+    .testi-cta a:hover {
+      background: rgba(166, 203, 67, 0.28);
+      border-color: #a6cb43;
+      color: #f5e9d0;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 1000px) {
+      body.page-index .home-hero {
+        gap: 30px;
+      }
+
+      body.page-index .home-hero h1 {
+        font-size: 42px;
+      }
+
+      body.page-index .home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      body.page-contact .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 750px) {
+      body.page-index .home-hero {
+        grid-template-columns: 1fr;
+        padding: 65px 5%;
+      }
+
+      body.page-index .home-hero h1 {
+        font-size: 36px;
+      }
+
+      body.page-index .home-hero-image img {
+        height: 300px;
+      }
+
+      body.page-index .home-stats,
+      body.page-index .home-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.page-index .home-section,
+      body.page-index .home-banner {
+        padding: 70px 5%;
+      }
+
+      body.page-contact .contact-hero,
+      .testi-hero {
+        padding: 70px 5% 40px;
+      }
+
+      body.page-contact .contact-hero h1,
+      .testi-hero h1 {
+        font-size: 36px;
+      }
+
+      body.page-contact .contact-layout,
+      .testi-grid {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      body.page-contact .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+    <title>ATI | Testimonials</title>
+  </head>
+
+  <body class="page-testimonials">
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+      <a href="index.html" class="logo">ATI</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="testimonials.html" class="active">Testimonials</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <a href="contact.html" class="contact-btn">Contact Us</a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        &#9776;
+      </button>
+    </header>
+
+    <main>
+      <section class="testi-hero">
+        <span class="section-tag">VOICES FROM THE COMMUNITY</span>
+        <h1>Learner <span>Stories</span></h1>
+        <p>
+          Hearing from the people who have walked through our courses says more
+          than any brochure. Here is what learners appreciate about studying at
+          Amanex Training Institute.
+        </p>
+      </section>
+
+      <section class="testi-grid">
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "The Figma course broke everything down into simple, practical
+            steps. I went from never opening the tool to building a full
+            prototype I could actually show people."
+          </p>
+          <div class="testi-person">
+            <div class="testi-avatar">EA</div>
+            <div><strong>Efua Adjei</strong><span>Figma for Beginners</span></div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "Modern Web Development gave me the confidence to build and publish
+            my own site. The hands-on projects made every lesson click."
+          </p>
+          <div class="testi-person">
+            <div class="testi-avatar">KO</div>
+            <div><strong>Kofi Owusu</strong><span>Modern Web Development</span></div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "Cybersecurity Fundamentals opened my eyes to everyday online
+            risks. The instructor explained things clearly and shared habits I
+            use every day."
+          </p>
+          <div class="testi-person">
+            <div class="testi-avatar">AM</div>
+            <div><strong>Ama Mensah</strong><span>Cybersecurity Fundamentals</span></div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "What stood out most was the community. Asking questions during
+            class and working alongside other learners made the whole
+            experience motivating and fun."
+          </p>
+          <div class="testi-person">
+            <div class="testi-avatar">YB</div>
+            <div><strong>Yaw Boateng</strong><span>Data Analytics with Python</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="testi-cta">
+        <span class="section-tag">YOUR TURN</span>
+        <h2>Write Your Own Story</h2>
+        <p>
+          Pick a course, learn something new, and become part of the next group
+          of learners growing with Amanex Training Institute.
+        </p>
+        <a href="courses.html">Explore Courses</a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <h2>ATI</h2>
+      <p>Amanex Training Institute</p>
+      <p class="copyright">
+        &copy; 2027 Amanex Training Institute. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- MOBILE MENU JAVASCRIPT -->
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      menuBtn.addEventListener("click", function () {
+        navLinks.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
