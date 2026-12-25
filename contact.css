@@ -166,6 +166,12 @@ body {
     color: white;
 }
 
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+  border-color: #ff6b6b;
+}
+
 .info-card p {
     color: #aaaab5;
     font-size: 14px;

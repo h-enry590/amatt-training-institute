@@ -68,8 +68,14 @@
         </div>
 
         <!-- RIGHT: CONTACT FORM -->
-        <form id="contactForm" class="contact-form">
-          <div class="form-row">
+        <form
+          id="contactForm"
+          class="contact-form"
+          action="https://formspree.io/f/meakpyqa"
+          method="POST"
+                                         >
+          <!-- <div class="form-row">
+
             <div class="form-group">
               <label for="fullName">Full Name</label>
               <input
@@ -132,8 +138,87 @@
             class="form-feedback"
             role="status"
             aria-live="polite"
+          ></p> -->
+  <div class="form-row">
+  <div class="form-group">
+    <label for="fullName">Full Name</label>
+    <input
+      type="text"
+      id="fullName"
+      name="fullName"
+      placeholder="Enter your full name"
+      minlength="2"
+      maxlength="80"
+      pattern="[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,80}"
+      autocomplete="name"
+      required
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email Address</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="you@example.com"
+      maxlength="120"
+      pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}"
+      autocomplete="email"
+      required
+    />
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="phone">Phone Number (optional)</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      placeholder="+233 54 220 6677"
+      inputmode="tel"
+      maxlength="20"
+      pattern="[\d\s()+-]{7,20}"
+      autocomplete="tel"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="topic">Subject</label>
+    <select id="topic" name="topic" required>
+      <option value="">Select a subject</option>
+      <option value="General Inquiry">General Inquiry</option>
+      <option value="Course Registration">Course Registration</option>
+      <option value="Events & Activities">Events & Activities</option>
+      <option value="Technical Support">Technical Support</option>
+    </select>
+  </div>
+</div>
+
+<div class="form-group">
+  <label for="message">Message</label>
+  <textarea
+    id="message"
+    name="message"
+    rows="5"
+    minlength="10"
+    maxlength="2000"
+    placeholder="Write your message here..."
+    required
+  ></textarea> 
+
+          <button type="submit" class="submit-btn">Send Message</button>
+          <p
+            id="contactFeedback"
+            class="form-feedback"
+            role="status"
+            aria-live="polite"
           ></p>
-        </form>
+
+</div>
+</form>
       </div>
     </section>
 
@@ -155,17 +240,133 @@
         navLinks.classList.toggle("show");
       });
 
-      const contactForm = document.getElementById("contactForm");
-      const contactFeedback = document.getElementById("contactFeedback");
+     
 
-      contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+   const contactForm = document.getElementById("contactForm");
+const contactFeedback = document.getElementById("contactFeedback");
 
-        // Placeholder until backend/API integration is added later
-        contactFeedback.textContent =
-          "Thank you! Your message has been received.";
-        contactForm.reset();
-      });
+const nameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const topicInput = document.getElementById("topic");
+const messageInput = document.getElementById("message");
+
+function setFieldError(input, message) {
+  input.setCustomValidity(message);
+  input.classList.toggle("is-invalid", Boolean(message));
+}
+
+function validateContactForm() {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const topic = topicInput.value.trim();
+  const message = messageInput.value.trim();
+
+  // Name: at least 2 words or 2+ letters, no digits/symbols
+  const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[' -][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
+  if (name.length < 2 || !nameRegex.test(name)) {
+    setFieldError(nameInput, "Enter your real full name (letters only).");
+  } else {
+    setFieldError(nameInput, "");
+  }
+
+  // Email: standard format + real TLD
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  if (!emailRegex.test(email)) {
+    setFieldError(emailInput, "Enter a valid email address (e.g. name@domain.com).");
+  } else {
+    setFieldError(emailInput, "");
+  }
+
+  // Phone (optional): if provided, must contain 7-15 digits (no letters)
+  if (phone !== "") {
+    const digitsOnly = phone.replace(/\D/g, "");
+    const phoneAllowed = /^[\d\s()+-]+$/.test(phone);
+    if (!phoneAllowed || digitsOnly.length < 7 || digitsOnly.length > 15) {
+      setFieldError(phoneInput, "Enter a valid phone number (digits only, e.g. +233 54 220 6677).");
+    } else {
+      setFieldError(phoneInput, "");
+    }
+  } else {
+    setFieldError(phoneInput, "");
+  }
+
+  // Topic
+  if (!topic) {
+    setFieldError(topicInput, "Please select a subject.");
+  } else {
+    setFieldError(topicInput, "");
+  }
+
+  // Message: at least 10 chars and at least 2 words (blocks single letters & mash)
+  const words = message.split(/\s+/).filter(Boolean);
+  const hasVowelOrLetter = /[A-Za-z]{2,}/.test(message);
+  if (message.length < 10 || words.length < 2 || !hasVowelOrLetter) {
+    setFieldError(messageInput, "Please write a clear message (at least 2 words and 10 characters).");
+  } else {
+    setFieldError(messageInput, "");
+  }
+
+  if (!contactForm.checkValidity()) {
+    const firstInvalid = contactForm.querySelector(":invalid");
+    contactFeedback.style.color = "#ff6b6b";
+    contactFeedback.textContent = firstInvalid ? firstInvalid.validationMessage : "Please fix the highlighted fields.";
+    if (firstInvalid) firstInvalid.reportValidity();
+    return false;
+  }
+
+  return true;
+}
+
+[nameInput, emailInput, phoneInput, topicInput, messageInput].forEach((field) => {
+  field.addEventListener("input", () => {
+    setFieldError(field, "");
+    contactFeedback.textContent = "";
+  });
+});
+
+contactForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  if (!validateContactForm()) return;
+
+  const submitBtn = contactForm.querySelector(".submit-btn");
+  submitBtn.disabled = true;
+  contactFeedback.style.color = "#a6cb43";
+  contactFeedback.textContent = "Sending...";
+
+  const payload = new FormData(contactForm);
+  payload.set("fullName", nameInput.value.trim());
+  payload.set("email", emailInput.value.trim());
+  payload.set("phone", phoneInput.value.trim());
+  payload.set("message", messageInput.value.trim());
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: payload,
+      headers: { Accept: "application/json" },
+    });
+
+    if (response.ok) {
+      contactFeedback.style.color = "#a6cb43";
+      contactFeedback.textContent = "Thank you! Your message has been sent.";
+      contactForm.reset();
+    } else {
+      const data = await response.json().catch(() => ({}));
+      contactFeedback.style.color = "#ff6b6b";
+      contactFeedback.textContent = data.error || "Could not send message. Please try again.";
+    }
+  } catch (error) {
+    contactFeedback.style.color = "#ff6b6b";
+    contactFeedback.textContent = "Network error. Please try again.";
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+    
+      
     </script>
   </body>
 </html>
