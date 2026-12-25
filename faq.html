@@ -281,7 +281,12 @@
               </p>
             </div>
           </div>
-            <form id="faqAskForm" class="faq-ask-form">
+           <form
+  id="faqAskForm"
+  class="faq-ask-form"
+  action="https://formspree.io/f/meakpyqa"
+  method="POST"
+>
               <textarea
                 id="faqQuestion"
                 name="question"
@@ -321,23 +326,65 @@
         });
       });
 
-      const faqAskForm = document.getElementById("faqAskForm");
-      const faqFeedback = document.getElementById("faqFeedback");
+      
 
-      faqAskForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        faqFeedback.textContent = "Thanks! Your question has been noted.";
-        faqAskForm.reset();
-      });
-
+  
     </script>
-
+<!-- Textarea side  -->
     <script>
       const menuBtn = document.getElementById("menuBtn");
       const navLinks = document.getElementById("navLinks");
       menuBtn.addEventListener("click", function () {
         navLinks.classList.toggle("show");
       });
+
+const faqAskForm = document.getElementById("faqAskForm");
+const faqQuestion = document.getElementById("faqQuestion");
+const faqFeedback = document.getElementById("faqFeedback");
+
+faqAskForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const question = faqQuestion.value.trim();
+  const words = question.split(/\s+/).filter(Boolean);
+  if (question.length < 10 || words.length < 2 || !/[A-Za-z]{2,}/.test(question)) {
+    faqFeedback.style.color = "#ff6b6b";
+    faqFeedback.textContent = "Please enter a clear question (at least 2 words and 10 characters).";
+    return;
+  }
+
+  const submitBtn = faqAskForm.querySelector(".faq-submit-btn");
+  submitBtn.disabled = true;
+  faqFeedback.style.color = "#a6cb43";
+  faqFeedback.textContent = "Sending...";
+
+  const payload = new FormData(faqAskForm);
+  payload.set("question", question);
+
+  try {
+    const response = await fetch(faqAskForm.action, {
+      method: "POST",
+      body: payload,
+      headers: { Accept: "application/json" },
+    });
+
+    if (response.ok) {
+      faqFeedback.style.color = "#a6cb43";
+      faqFeedback.textContent = "Thanks! Your question has been sent.";
+      faqAskForm.reset();
+    } else {
+      const data = await response.json().catch(() => ({}));
+      faqFeedback.style.color = "#ff6b6b";
+      faqFeedback.textContent = data.error || "Could not send question. Please try again.";
+    }
+  } catch (error) {
+    faqFeedback.style.color = "#ff6b6b";
+    faqFeedback.textContent = "Network error. Please try again.";
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
     </script>
   </body>
 </html>
