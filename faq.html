@@ -203,7 +203,12 @@
 
       <a href="contact.html" class="contact-btn"> Contact Us </a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
         ☰
       </button>
     </header>
@@ -283,7 +288,12 @@
                 </p>
               </div>
             </div>
-            <form id="faqAskForm" class="faq-ask-form">
+            <form
+              id="faqAskForm"
+              class="faq-ask-form"
+              action="https://formspree.io/f/meakpyqa"
+              method="POST"
+            >
               <textarea
                 id="faqQuestion"
                 name="question"
@@ -330,21 +340,18 @@
         });
       });
 
-      const faqAskForm = document.getElementById("faqAskForm");
-      const faqFeedback = document.getElementById("faqFeedback");
-
-      faqAskForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        faqFeedback.textContent = "Thanks! Your question has been noted.";
-        faqAskForm.reset();
-      });
     </script>
-    <!-- Textarea side  -->
     <script>
       const menuBtn = document.getElementById("menuBtn");
       const navLinks = document.getElementById("navLinks");
       menuBtn.addEventListener("click", function () {
-        navLinks.classList.toggle("show");
+        const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
+        navLinks.classList.toggle("show", !isExpanded);
+        menuBtn.setAttribute("aria-expanded", String(!isExpanded));
+        menuBtn.setAttribute(
+          "aria-label",
+          isExpanded ? "Open navigation menu" : "Close navigation menu",
+        );
       });
 
       const faqAskForm = document.getElementById("faqAskForm");
