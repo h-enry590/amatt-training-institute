@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Sora";
+  src: url("assets/fonts/sora-latin-variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/fonts/plus-jakarta-sans-latin-variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/dm-sans-latin-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-display: "Sora", "Plus Jakarta Sans", sans-serif;
+  --font-ui: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  --font-body: "DM Sans", "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+.logo,
+.footer h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero-content h1,
+.courses-hero h1,
+.testi-hero h1,
+.contact-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+p,
+li,
+blockquote,
+figcaption,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+a,
+body button {
+  font-family: var(--font-ui);
+  transition:
+    font-weight 0.25s ease,
+    letter-spacing 0.25s ease;
+}
+
+.nav-links a {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.contact-btn,
+.primary-btn,
+.secondary-btn,
+.hero-btn,
+.courses-hero-btn,
+.card-link,
+.event-link,
+.community-content a,
+.testi-cta a,
+.modal-enroll-btn,
+form button,
+.form-group label,
+.faq-ask-form label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.contact-btn:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.hero-btn:hover,
+.courses-hero-btn:hover,
+.card-link:hover,
+.event-link:hover,
+.community-content a:hover,
+.testi-cta a:hover,
+.modal-enroll-btn:hover,
+form button:hover {
+  letter-spacing: 0.045em;
+}
+
+.section-tag,
+.hero-tag,
+.feature-text-1,
+.feature-text-2,
+.feature-text-3,
+.card-number,
+.stat h3 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
