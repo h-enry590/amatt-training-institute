@@ -1204,12 +1204,70 @@
         padding: 70px 5% 20px;
       }
 
+      #courses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+        text-align: left;
+      }
+
+      .feature-1,
+      .side {
+        display: contents;
+      }
+
+      #courses > .feature-1 > .feature-text-1,
+      #courses > .feature-1 > .feature-head-1,
+      #courses > .feature-1 > .courses-section-note {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+
+      #courses > .feature-1 > .courses-section-note {
+        margin-bottom: 0;
+      }
+
+      .image-text {
+        width: 100%;
+        margin: 0;
+        border-radius: 12px;
+      }
+
+      .image-text .feature-image1 {
+        height: 180px;
+      }
+
+      .image-text .feature-overlay {
+        padding: 12px 18px 0;
+      }
+
+      .image-text .feature-info {
+        padding: 14px 18px 12px;
+      }
+
+      .image-text .feature-title {
+        font-size: 18px;
+      }
+
+      .image-text .feature-instructor {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .image-text .feature-price {
+        margin: 0 18px 18px;
+      }
+
       .courses-why-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 750px) {
+      #courses {
+        grid-template-columns: 1fr;
+      }
+
       .courses-hero h1 {
         font-size: 38px;
       }
