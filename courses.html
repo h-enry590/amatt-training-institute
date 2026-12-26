@@ -97,6 +97,8 @@
       border: 1px solid #292b38;
       border-radius: 14px;
       overflow: hidden;
+      position: relative;
+      --course-img-h: 420px;
       transition:
         transform 0.3s ease,
         border-color 0.3s ease;
@@ -194,6 +196,8 @@
       border: 1px solid #292b38;
       border-radius: 12px;
       overflow: hidden;
+      position: relative;
+      --course-img-h: 180px;
       transition:
         transform 0.3s ease,
         border-color 0.3s ease;
@@ -859,6 +863,31 @@
       text-align: center;
     }
 
+    .image-text::after,
+    .side-images::after {
+      content: var(--course-hint, "Click for details");
+      position: absolute;
+      top: calc(var(--course-img-h) - 40px);
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 18, 29, 0.86);
+      border: 1px solid rgba(166, 203, 67, 0.45);
+      color: #a6cb43;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .image-text:hover::after,
+    .side-images:hover::after {
+      background: rgba(166, 203, 67, 0.2);
+      border-color: #a6cb43;
+    }
+
     .course-trigger {
       cursor: pointer;
       transition:
@@ -1231,6 +1260,7 @@
         width: 100%;
         margin: 0;
         border-radius: 12px;
+        --course-img-h: 180px;
       }
 
       .image-text .feature-image1 {
@@ -1260,6 +1290,13 @@
 
       .courses-why-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (hover: none), (max-width: 750px) {
+      .image-text,
+      .side-images {
+        --course-hint: "Tap for details";
       }
     }
 
