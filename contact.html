@@ -55,17 +55,25 @@
             <p>Monday – Friday, 8:00 AM – 5:00 PM GMT.</p>
           </div>
 
-          <a
-            href="https://www.google.com/maps/place/Graceland+Montessori/@5.5903223,-0.1445868,17z/data=!3m1!4b1!4m6!3m5!1s0xfdf85830a05e3b7:0xcfffe73ad8adbdf6!8m2!3d5.5903223!4d-0.1420119!16s%2Fg%2F11h55n0669?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="info-card location-card"
-          >
+          <div class="info-card location-card">
             <span class="info-label">LOCATION</span>
             <h3>Accra, Ghana</h3>
             <p>Amanex Training Institute Campus.</p>
-            <span class="map-link">View on Google Maps</span>
-          </a>
+            <div class="location-actions">
+              <button type="button" id="locateBtn" class="map-action-btn">Locate Us</button>
+              <a
+                id="directionsBtn"
+                class="map-action-btn"
+                href="https://www.google.com/maps/place/Graceland+Montessori/@5.5903223,-0.1445868,17z/data=!3m1!4b1!4m6!3m5!1s0xfdf85830a05e3b7:0xcfffe73ad8adbdf6!8m2!3d5.5903223!4d-0.1420119!16s%2Fg%2F11h55n0669?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Get Directions</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div id="map" class="map-canvas" aria-label="Map showing Amanex Training Institute location" role="region"></div>
+          </div>
         </div>
 
         <!-- RIGHT: CONTACT FORM -->
@@ -238,6 +246,83 @@
 
       menuBtn.addEventListener("click", function () {
         navLinks.classList.toggle("show");
+      });
+
+      // =========================================================
+      // MAP / LOCATION (JavaScript API) — for you to implement
+      // =========================================================
+      // Office location (Graceland Montessori / ATI office on Google Maps).
+      // This is the same place linked in the "Get Directions" button.
+      const officeLocation = {
+        lat: 5.5903223,
+        lng: -0.1420119,
+        name: "Amanex Training Institute (Graceland Montessori), Accra, Ghana",
+        directionsUrl:
+          "https://www.google.com/maps/place/Graceland+Montessori/@5.5903223,-0.1445868,17z/data=!3m1!4b1!4m6!3m5!1s0xfdf85830a05e3b7:0xcfffe73ad8adbdf6!8m2!3d5.5903223!4d-0.1420119!16s%2Fg%2F11h55n0669?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      };
+
+      const mapContainer = document.getElementById("map");
+      const locateBtn = document.getElementById("locateBtn");
+      const directionsBtn = document.getElementById("directionsBtn");
+
+      // Make sure the "Get Directions" link uses the office directions URL.
+      directionsBtn.href = officeLocation.directionsUrl;
+
+      // TODO (you): Load a JavaScript map API of your choice here.
+      // Examples you can use:
+      //   - Leaflet (open-source JS API): include the Leaflet CSS/JS, then create a map.
+      //   - Google Maps JavaScript API: include the Maps JS script with your API key.
+      //
+      // Then create the map inside `mapContainer`, centered on `officeLocation`,
+      // and add a marker/popup for the office.
+
+      // Example structure (Leaflet) — uncomment and complete after adding the Leaflet files:
+      //
+      // function initMap() {
+      //   const map = L.map(mapContainer).setView([officeLocation.lat, officeLocation.lng], 16);
+      //
+      //   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      //     maxZoom: 19,
+      //     attribution: "&copy; OpenStreetMap contributors",
+      //   }).addTo(map);
+      //
+      //   const marker = L.marker([officeLocation.lat, officeLocation.lng]).addTo(map);
+      //   marker.bindPopup(officeLocation.name).openPopup();
+      //
+      //   // "Locate Us" button: re-center the map on the office marker.
+      //   locateBtn.addEventListener("click", function () {
+      //     map.setView([officeLocation.lat, officeLocation.lng], 17);
+      //     marker.openPopup();
+      //   });
+      // }
+      //
+      // initMap();
+
+      // Example structure (Google Maps JavaScript API) — uncomment and complete after
+      // adding the Google Maps script tag with your API key:
+      //
+      // function initMap() {
+      //   const center = { lat: officeLocation.lat, lng: officeLocation.lng };
+      //   const map = new google.maps.Map(mapContainer, { zoom: 16, center: center });
+      //   const marker = new google.maps.Marker({ position: center, map: map, title: officeLocation.name });
+      //
+      //   locateBtn.addEventListener("click", function () {
+      //     map.panTo(center);
+      //     map.setZoom(17);
+      //   });
+      // }
+      //
+      // window.initMap = initMap;
+
+      // Temporary fallback (works without any API key): show the location in an embed
+      // until you wire up your JavaScript map API above.
+      mapContainer.innerHTML =
+        '<iframe title="ATI location map" src="https://www.google.com/maps?q=5.5903223,-0.1420119&z=16&output=embed" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+
+      // "Locate Us" button fallback: scroll to the map. Replace this with your
+      // map.setView / map.panTo logic once your JS map API is initialized.
+      locateBtn.addEventListener("click", function () {
+        mapContainer.scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
       const contactForm = document.getElementById("contactForm");
